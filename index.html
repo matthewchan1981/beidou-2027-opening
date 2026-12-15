@@ -156,27 +156,11 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .js .goals.on .goal:nth-child(2){transition-delay:160ms}
 .js .goals.on .goal:nth-child(3){transition-delay:320ms}
 
-/* —— P7 安排 —— */
-.tl{position:absolute;left:120px;top:524px;width:1600px;height:300px}
-.tl .line{position:absolute;top:120px;height:3px;transform-origin:left}
-.tl .line.solid{left:90px;width:860px;background:var(--teal)}
-.tl .line.dash{left:950px;width:450px;border-top:3px dashed var(--mute-2);height:0}
-.js .tl .line.solid{transform:scaleX(0);transition:transform 1100ms var(--ease)}
-.js .tl.on .line.solid{transform:none}
-.tl .node{position:absolute;top:107px;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--teal);transform:translateX(-50%)}
-.tl .node.plan{border-color:var(--mute-2);border-style:dashed}
-.tl .lb{position:absolute;top:164px;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.tl .lb b{display:block;font:600 34px/1 var(--num);color:var(--teal-deep)}
-.tl .lb.plan b{color:var(--stone)}
-.tl .lb span{display:block;margin-top:10px;font:400 var(--fs-note)/1.3 var(--sans);color:var(--stone)}
-.tl .tag{position:absolute;top:56px;transform:translateX(-50%);font:500 17px/1 var(--sans);color:var(--tbc-ink);border:1.5px dashed var(--tbc-line);padding:6px 10px;white-space:nowrap}
-.plan-note{position:absolute;left:120px;top:880px;width:1560px;font:400 var(--fs-body)/1.65 var(--sans);color:var(--ink)}
-.plan-note b{font-weight:500}
-
 /* —— P8 結語 —— */
 .close .c-big{position:absolute;left:116px;top:280px;width:930px;font:700 94px/1.3 var(--serif);color:var(--ink)}
-.close .c-sub{position:absolute;left:120px;top:786px;font:400 var(--fs-lead)/1.5 var(--sans);color:var(--stone)}
-.close .thanks{position:absolute;left:120px;top:900px;font:500 var(--fs-body)/1.25 var(--sans);color:var(--teal-deep);letter-spacing:.2em}
+.close .c-sub{position:absolute;left:120px;top:712px;font:400 var(--fs-lead)/1.5 var(--sans);color:var(--stone)}
+.close .next{position:absolute;left:120px;top:790px;font:400 22px/1.5 var(--sans);color:var(--stone);padding-left:18px;border-left:3px solid var(--rule)}
+.close .thanks{position:absolute;left:120px;top:880px;font:500 var(--fs-body)/1.25 var(--sans);color:var(--teal-deep);letter-spacing:.2em}
 #dipper{position:absolute;left:1058px;top:196px;width:800px;height:580px;overflow:visible}
 #dipper .dl{fill:none;stroke:var(--teal-deep);stroke-width:2;opacity:.55}
 #dipper .dp{fill:var(--teal-deep)}
@@ -349,7 +333,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <p class="band">去年，第一屆<b>／</b>2025／2026 學年</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:280px">首屆 <em class="fig">231</em> 隊、<em class="fig">355</em> 人報名</h2>
-    <p class="h2" style="top:392px">五個賽項，與今屆相同；辦過一次，我們知道學生會卡在哪裡</p>
+    <p class="h2" style="top:392px">五個賽項與今屆相同；辦過一次，學生會卡在哪裡、老師帶隊更有把握</p>
     <div class="evline">
       <p>北斗定位闖關　·　北斗智慧生活實踐　·　北斗智慧時空創想畫　·　北斗智慧時空創意小論文　·　北斗無人機編程應用創意賽</p>
     </div>
@@ -474,35 +458,13 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <p class="foot">以上三項為五個賽項共同指向的教育目標。</p>
   </section>
 
-  <!-- P7 安排 · 白晝 -->
-  <section class="slide sched" data-sky="day" data-page="7" data-label="賽期與報名" data-accent="#00AF9B">
-    <p class="band">安排<b>／</b>賽期與報名</p>
-    <div class="paper"></div>
-    <h2 class="h1" style="top:272px">2027 年 3 月至 5 月</h2>
-    <p class="h2" style="top:368px">頒獎禮暫定 6 月下旬</p>
-    <div class="tl" id="tl">
-      <div class="line solid"></div>
-      <div class="line dash"></div>
-      <div class="node" style="left:90px"></div>
-      <div class="node" style="left:520px"></div>
-      <div class="node" style="left:950px"></div>
-      <div class="node plan" style="left:1400px"></div>
-      <div class="lb" style="left:90px"><b>3 月</b><span>賽期開始</span></div>
-      <div class="lb" style="left:520px"><b>4 月</b><span>比賽進行</span></div>
-      <div class="lb" style="left:950px"><b>5 月</b><span>賽期結束</span></div>
-      <div class="lb plan" style="left:1400px"><b>6 月下旬</b><span>頒獎禮</span></div>
-      <div class="tag" style="left:1400px">暫定</div>
-    </div>
-    <p class="plan-note">各賽項的詳細規則、報名方法與確實日期，<b>稍後由負責同事向大家詳細說明</b>；報名及各賽項日期以官方活動網頁公布為準。</p>
-    <p class="foot">實線＝已定賽期範圍　虛線＝暫定</p>
-  </section>
-
   <!-- P8 結語 · 白晝 -->
-  <section class="slide close" data-sky="day" data-page="8" data-label="結語" data-accent="#00AF9B">
+  <section class="slide close" data-sky="day" data-page="7" data-label="結語" data-accent="#00AF9B">
     <p class="band">結語</p>
     <div class="paper"></div>
     <h2 class="c-big">把學到的，<br>用在一個<br>自己關心的問題上。</h2>
     <p class="c-sub">2027 澳門北斗航天大賽</p>
+    <p class="next">詳細賽規與賽程，稍後由負責同事逐項介紹</p>
     <p class="thanks">多謝各位</p>
     <svg id="dipper" viewBox="0 0 800 580" role="img" aria-label="北斗七星連線，指向北極星 2027"></svg>
   </section>
@@ -614,7 +576,7 @@ const Dipper=(function(){
 const slides=[...document.querySelectorAll('.slide')];
 const skies=[...document.querySelectorAll('.sky')];
 const STARS=[[206,58],[204,92],[160,100],[138,72],[100,66],[64,58],[24,72]];
-const NAMES=['開場','三年普及','首屆大賽','以賽代練','2027 五個賽項','三個共同目標','賽期與報名','結語'];
+const NAMES=['開場','三年普及','首屆大賽','以賽代練','2027 五個賽項','三個共同目標','結語'];
 const nav=document.getElementById('nav'),tip=document.getElementById('nav-tip');
 nav.innerHTML='<path class="ln" d="M'+STARS.map(p=>p.join(' ')).join(' L')+' L'+STARS[3].join(' ')+'"/>'+
   '<path class="ln ln-pol" d="M206 58 L232 16"/>';
@@ -624,7 +586,7 @@ STARS.forEach((p,i)=>{const g=document.createElementNS(NS,'g');
   g.innerHTML='<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6"/>'+
     '<circle class="sub" cx="'+(p[0]+13)+'" cy="'+(p[1]-11)+'" r="3.5"/>';
   nav.appendChild(g);});
-const polG=document.createElementNS(NS,'g');polG.setAttribute('class','pol st');polG.dataset.page=8;
+const polG=document.createElementNS(NS,'g');polG.setAttribute('class','pol st');polG.dataset.page=7;
 polG.innerHTML='<path d="M236 4 L239 13 L248 16 L239 19 L236 28 L233 19 L224 16 L233 13 Z"/>';
 nav.appendChild(polG);
 nav.querySelectorAll('.st').forEach(g=>{const p=+g.dataset.page,idx=pageToSlide(p);
@@ -778,7 +740,7 @@ function go(i){
     if(b)setTimeout(()=>b.classList.add('drawn'),isStatic?0:350);}
 
   playCounts(slides[i]);
-  ['.bars','.cards','.goals','.tl','.cmp'].forEach(sel=>{
+  ['.bars','.cards','.goals','.cmp'].forEach(sel=>{
     const e=slides[i].querySelector(sel);if(!e)return;
     e.classList.remove('on');void e.offsetWidth;e.classList.add('on');});
 
