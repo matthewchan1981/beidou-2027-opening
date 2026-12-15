@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-MO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 澳門北斗航天大賽｜比賽介紹</title>
+<style>
+@font-face{font-family:"MSC Serif";src:url(fonts/serif-tc.woff2) format("woff2");font-weight:200 900;font-display:block}
+@font-face{font-family:"MSC Sans";src:url(fonts/sans-tc.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"MSC Num";src:url(fonts/barlow-500.woff2) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"MSC Num";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:block}
+:root{
+  --ink:#14212B;--stone:#45525A;--paper:#FAFBFA;--rule:#D9DEDC;
+  --teal:#00AF9B;--teal-deep:#0A6E64;--blue:#0290C5;
+  --night:#13294A;--gold:#B8862B;--gold-lt:#E9C46A;--gold-mid:#C9962E;--gold-deep:#8A5F0E;
+  --dawn:#D9822B;--dawn-deep:#9C4F12;
+  --serif:"MSC Serif","Noto Serif TC","PMingLiU",serif;
+  --sans:"MSC Sans","Noto Sans TC","JhengHei",sans-serif;
+  --num:"MSC Num","Bahnschrift",sans-serif;
+  --fs-display:116px;--fs-title:72px;--fs-lead:40px;--fs-body:28px;--fs-note:20px;
+  --t:900ms;--ease:cubic-bezier(.22,.7,.18,1);
+  --night-1:#071222;--night-2:#0E2140;--night-3:#163056;
+  --night-ink-lt:#CFE0F0;--night-line:#9FB4CF;--night-mute:#8FA2BB;
+  --dawn-1:#1E2C4C;--dawn-2:#8E5A6A;--dawn-3:#E8945E;--dawn-4:#F6D3A2;
+  --day-1:#D7EFEA;--day-2:#EAF6F3;--day-3:#F8FBFA;
+  --ph-bg:#E9EEEC;--ph-line:#AFC0BB;--ph-ink:#5B7A73;--ph-ink-2:#7C918C;
+  --tbc-ink:#9A3B1E;--tbc-line:#C9785E;
+  --stage-bg:#0E1418;--mute-1:#B9C0C4;--mute-2:#9AA7A3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--stage-bg);overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--paper)}
+
+/* —— 天空 —— */
+.sky{position:absolute;inset:0;opacity:0;transition:opacity var(--t) ease}
+.sky.on{opacity:1}
+.sky-day{background:linear-gradient(180deg,var(--day-1) 0%,var(--day-2) 46%,var(--day-3) 100%)}
+.sky-night{background:linear-gradient(180deg,var(--night-1) 0%,var(--night-2) 60%,var(--night-3) 100%)}
+.sky-dawn{background:linear-gradient(180deg,var(--dawn-1) 0%,var(--dawn-2) 45%,var(--dawn-3) 78%,var(--dawn-4) 100%)}
+#stars{position:absolute;inset:0;opacity:0;transition:opacity var(--t) ease}
+#stars.on{opacity:1}
+
+/* —— 頁 —— */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(70px);
+  transition:opacity 700ms ease,transform var(--t) var(--ease),visibility 0s linear var(--t)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity 700ms ease 120ms,transform var(--t) var(--ease),visibility 0s}
+.slide.past{transform:translateY(-70px)}
+.paper{position:absolute;left:0;right:0;top:168px;bottom:0;background:var(--paper);
+  clip-path:polygon(0 104px,56px 0,100% 0,100% 100%,0 100%)}
+.band{position:absolute;left:120px;top:60px;font:500 var(--fs-body)/1.3 var(--sans);letter-spacing:.04em}
+.band b{font-weight:400;opacity:.7;margin:0 .5em}
+.backup .band{color:#F2F6FA}
+.teach .band,.first .band,.why .band,.events .band,.goals-slide .band{color:#F2F6FA}
+.h1{position:absolute;left:120px;font:700 var(--fs-title)/1.18 var(--serif);letter-spacing:.01em}
+.h2{position:absolute;left:120px;font:500 var(--fs-lead)/1.4 var(--serif);color:var(--stone)}
+.foot{position:absolute;left:120px;bottom:48px;max-width:1560px;font:400 var(--fs-note)/1.5 var(--sans);color:var(--stone)}
+
+/* —— P0 封面 —— */
+.cover .logo{position:absolute;left:120px;top:92px;height:56px;filter:brightness(0) invert(1);opacity:.92}
+.cover .kicker{position:absolute;left:124px;top:298px;white-space:nowrap;font:500 var(--fs-body)/1.25 var(--sans);letter-spacing:.30em;color:var(--gold-lt)}
+.cover .title{position:absolute;left:116px;top:330px;font:700 var(--fs-display)/1.1 var(--serif);color:#F4F8FC}
+.cover .rule{position:absolute;left:120px;top:598px;width:420px;height:5px;background:linear-gradient(90deg,var(--gold-lt),var(--gold-deep))}
+.cover .sub{position:absolute;left:120px;top:642px;font:400 32px/1.75 var(--sans);color:#DCE7F2;letter-spacing:.06em}
+.cover .sub span{display:block;padding-left:28px;position:relative}
+.cover .sub span::before{content:"";position:absolute;left:0;top:.82em;width:10px;height:10px;border-radius:50%;background:var(--gold-lt)}
+.cover .meta{position:absolute;left:120px;top:880px;font:400 var(--fs-body)/1.6 var(--sans);color:var(--night-ink-lt)}
+.building{position:absolute;left:0;top:512px;width:1920px;height:568px;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 34%,#000 64%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 34%,#000 64%)}
+.b-svg{position:absolute;inset:0;width:100%;height:100%}
+.b-svg path{fill:none;stroke:var(--night-line);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);opacity:.8}
+.drawn .b-svg path{stroke-dashoffset:0;transition:stroke-dashoffset var(--dur,700ms) var(--ease) var(--d,0ms)}
+#dome-star{fill:var(--gold-lt);filter:drop-shadow(0 0 8px var(--gold-lt));r:0}
+.drawn #dome-star{animation:domestar 1600ms var(--ease) 2500ms forwards}
+@keyframes domestar{0%{r:0}55%{r:9}100%{r:5}}
+
+/* —— P1 開場（滿版文字） —— */
+.opener .band{color:rgba(244,248,252,.78)}
+.o-big{position:absolute;left:116px;top:280px;width:1560px;font:700 104px/1.28 var(--serif);color:#F4F8FC;letter-spacing:.01em}
+.o-sub{position:absolute;left:120px;top:800px;width:1320px;font:400 34px/1.6 var(--sans);color:var(--night-ink-lt)}
+.o-rule{position:absolute;left:120px;top:750px;width:360px;height:3px;background:var(--gold-lt);transform-origin:left}
+.js .o-rule{transform:scaleX(0);transition:transform 1200ms var(--ease) 500ms}
+.js .opener.active .o-rule{transform:none}
+
+/* —— P2 三年普及 —— */
+.bars{position:absolute;left:120px;top:520px;width:660px;height:380px}
+.bars .base{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.bar{position:absolute;bottom:0;width:150px}
+.bar i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:linear-gradient(180deg,var(--gold-lt),var(--gold-mid));transform-origin:bottom}
+.js .bar i{transform:scaleY(0);transition:transform 900ms var(--ease)}
+.js .bars.on .bar:nth-child(2) i{transform:none;transition-delay:300ms}
+.js .bars.on .bar:nth-child(3) i{transform:none;transition-delay:520ms}
+.js .bars.on .bar:nth-child(4) i{transform:none;transition-delay:740ms}
+.bar .v{position:absolute;left:0;right:0;bottom:calc(var(--h) + 16px);text-align:center;font:600 44px/1 var(--num);color:var(--gold-deep)}
+.bar .y{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font:500 var(--fs-note)/1 var(--sans);color:var(--stone)}
+.bar .u{position:absolute;left:0;right:0;bottom:-62px;text-align:center;font:400 17px/1 var(--sans);color:var(--mute-2)}
+.total{position:absolute;left:900px;top:496px;width:820px}
+.total .k{font:600 128px/1 var(--num);color:var(--gold-deep);letter-spacing:-.01em;white-space:nowrap}
+.total .k small{font:500 var(--fs-body)/1.2 var(--sans);color:var(--ink);margin-left:12px;letter-spacing:0}
+.total .u{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px;font:500 var(--fs-body)/1.45 var(--sans);color:var(--ink)}
+.total .n{margin-top:14px;font:400 var(--fs-note)/1.65 var(--sans);color:var(--stone)}
+.total .n b{font-weight:500;color:var(--ink)}
+.total .r{margin-top:14px;font:500 23px/1.5 var(--sans);color:var(--gold-deep);padding-left:18px;border-left:3px solid var(--gold-mid)}
+
+/* —— P3 首屆 —— */
+.evline{position:absolute;left:120px;top:506px;width:1010px;padding-left:24px;border-left:3px solid var(--gold-mid)}
+.evline p{font:400 23px/1.95 var(--sans);color:var(--ink);letter-spacing:.01em}
+.first .h1 .fig{font:600 1.1em/1 var(--num);color:var(--gold-deep);font-style:normal;letter-spacing:-.01em;margin:0 .04em}
+.first .ph{left:1268px;top:478px;width:540px;height:400px}
+.first .ph-cap{position:absolute;left:1268px;top:892px;width:540px;font:400 var(--fs-note)/1.4 var(--sans);color:var(--stone)}
+
+/* —— P4 以賽代練 —— */
+.cmp{position:absolute;left:120px;top:474px;width:1680px;display:grid;grid-template-columns:1fr 200px 1fr;align-items:start}
+.cmp .col h3{font:500 21px/1.3 var(--sans);letter-spacing:.04em;color:var(--stone);margin-bottom:18px;height:28px}
+.cmp .col .r{display:flex;align-items:center;gap:20px;height:84px;border-top:1px solid var(--rule)}
+.cmp .col .r:last-child{border-bottom:1px solid var(--rule)}
+.cmp .col .r em{flex:0 0 44px;height:3px;background:var(--gold-mid);font-style:normal}
+.cmp .col.lesson .r em{background:var(--night-mute)}
+.cmp .col.lesson .r p{color:var(--stone)}
+.cmp .col .r p{font:400 26px/1.35 var(--sans);color:var(--ink)}
+.cmp .mid{display:flex;flex-direction:column;align-items:center;padding-top:150px}
+.cmp .mid .lab{font:600 var(--fs-note)/1.3 var(--sans);color:var(--dawn-deep);letter-spacing:.1em;white-space:nowrap}
+.cmp .mid svg{width:124px;height:62px;margin-top:16px;overflow:visible}
+.cmp .mid svg path{fill:none;stroke:var(--dawn-deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.take{position:absolute;left:120px;top:876px;width:1500px;font:500 32px/1.5 var(--serif);color:var(--ink)}
+.take b{color:var(--dawn-deep);font-weight:700}
+.js .cmp .col .r{opacity:.15;transition:opacity 600ms ease}
+.js .cmp.on .col .r{opacity:1}
+
+/* —— P5 五賽項 —— */
+.cards{position:absolute;left:120px;top:470px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.card{position:relative;padding:28px 24px 96px;background:#fff;border:1px solid var(--rule);min-height:424px}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--gold-mid)}
+.card .no{font:500 var(--fs-note)/1 var(--num);color:var(--gold-deep);letter-spacing:.1em}
+.card .t{margin-top:16px;font:700 33px/1.34 var(--serif);color:var(--ink)}
+.card .d{margin-top:16px;font:400 21px/1.62 var(--sans);color:var(--ink)}
+.card .m{position:absolute;left:24px;right:24px;bottom:24px;font:400 17px/1.4 var(--sans);color:var(--stone)}
+.card .m i{font-style:normal;display:inline-block;font:500 16px/1 var(--sans);color:var(--gold-deep);border:1px solid var(--gold-mid);padding:4px 8px;margin-right:8px}
+.js .card{opacity:0;transform:translateY(60px);transition:opacity 600ms ease,transform 800ms var(--ease)}
+.js .cards.on .card{opacity:1;transform:none}
+.js .cards.on .card:nth-child(1){transition-delay:180ms}
+.js .cards.on .card:nth-child(2){transition-delay:320ms}
+.js .cards.on .card:nth-child(3){transition-delay:460ms}
+.js .cards.on .card:nth-child(4){transition-delay:600ms}
+.js .cards.on .card:nth-child(5){transition-delay:740ms}
+
+/* —— P6 三目標 —— */
+.goals{position:absolute;left:120px;top:496px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
+.goal{border-top:4px solid var(--gold-mid);padding-top:26px}
+.goal .h{font:700 40px/1.35 var(--serif);color:var(--ink);min-height:112px}
+.goal .b{margin-top:18px;font:400 24px/1.72 var(--sans);color:var(--stone)}
+.goal .b b{font-weight:500;color:var(--ink)}
+.js .goal{opacity:0;transform:translateY(24px);transition:opacity 600ms ease,transform 700ms var(--ease)}
+.js .goals.on .goal{opacity:1;transform:none}
+.js .goals.on .goal:nth-child(2){transition-delay:160ms}
+.js .goals.on .goal:nth-child(3){transition-delay:320ms}
+
+/* —— P7 安排 —— */
+.tl{position:absolute;left:120px;top:524px;width:1600px;height:300px}
+.tl .line{position:absolute;top:120px;height:3px;transform-origin:left}
+.tl .line.solid{left:90px;width:860px;background:var(--teal)}
+.tl .line.dash{left:950px;width:450px;border-top:3px dashed var(--mute-2);height:0}
+.js .tl .line.solid{transform:scaleX(0);transition:transform 1100ms var(--ease)}
+.js .tl.on .line.solid{transform:none}
+.tl .node{position:absolute;top:107px;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--teal);transform:translateX(-50%)}
+.tl .node.plan{border-color:var(--mute-2);border-style:dashed}
+.tl .lb{position:absolute;top:164px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tl .lb b{display:block;font:600 34px/1 var(--num);color:var(--teal-deep)}
+.tl .lb.plan b{color:var(--stone)}
+.tl .lb span{display:block;margin-top:10px;font:400 var(--fs-note)/1.3 var(--sans);color:var(--stone)}
+.tl .tag{position:absolute;top:56px;transform:translateX(-50%);font:500 17px/1 var(--sans);color:var(--tbc-ink);border:1.5px dashed var(--tbc-line);padding:6px 10px;white-space:nowrap}
+.plan-note{position:absolute;left:120px;top:880px;width:1560px;font:400 var(--fs-body)/1.65 var(--sans);color:var(--ink)}
+.plan-note b{font-weight:500}
+
+/* —— P8 結語 —— */
+.close .c-big{position:absolute;left:116px;top:280px;width:930px;font:700 94px/1.3 var(--serif);color:var(--ink)}
+.close .c-sub{position:absolute;left:120px;top:786px;font:400 var(--fs-lead)/1.5 var(--sans);color:var(--stone)}
+.close .thanks{position:absolute;left:120px;top:900px;font:500 var(--fs-body)/1.25 var(--sans);color:var(--teal-deep);letter-spacing:.2em}
+#dipper{position:absolute;left:1058px;top:196px;width:800px;height:580px;overflow:visible}
+#dipper .dl{fill:none;stroke:var(--teal-deep);stroke-width:2;opacity:.55}
+#dipper .dp{fill:var(--teal-deep)}
+#dipper .pointer{fill:none;stroke:var(--gold-mid);stroke-width:2.4;stroke-dasharray:8 10}
+#dipper .polaris{fill:var(--gold-mid)}
+#dipper .pl{font:600 62px/1 var(--num);fill:var(--gold-deep)}
+#dipper .pls{font:400 var(--fs-note)/1.3 var(--sans);fill:var(--stone)}
+#dipper .dn{font:400 var(--fs-note)/1.3 var(--sans);fill:var(--stone)}
+.js #dipper .dl{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 900ms var(--ease) var(--d,0ms)}
+.js #dipper.on .dl{stroke-dashoffset:0}
+.js #dipper .pointer{stroke-dashoffset:0;opacity:0;transition:opacity 700ms ease var(--d,0ms)}
+.js #dipper.on .pointer{opacity:1}
+.js #dipper .dp,.js #dipper .dn{opacity:0;transition:opacity 400ms ease var(--d,0ms)}
+.js #dipper.on .dp,.js #dipper.on .dn{opacity:1}
+.js #dipper .pol{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity 600ms ease var(--d,0ms),transform 900ms var(--ease) var(--d,0ms)}
+.js #dipper.on .pol{opacity:1;transform:none}
+
+/* —— 備答頁 —— */
+.backup .band em{font-style:normal;color:#F3D9A8;border:1.5px dashed rgba(233,196,106,.75);padding:3px 8px;margin-left:12px;font-size:16px}
+.dtable{position:absolute;left:120px;top:456px;width:1040px}
+.dtable .row{display:grid;grid-template-columns:190px 120px 160px 1fr;align-items:center;height:72px;border-top:1px solid var(--rule)}
+.dtable .row:last-child{border-bottom:1px solid var(--rule)}
+.dtable .row.hd{border-top:0;height:46px}
+.dtable .row.hd p{font:500 17px/1 var(--sans);color:var(--stone);letter-spacing:.1em}
+.dtable p{font:400 23px/1.35 var(--sans);color:var(--ink)}
+.dtable p.n{font:600 30px/1 var(--num);color:var(--gold-deep)}
+.dtable p.s{font-size:19px;color:var(--stone);line-height:1.4}
+.bk-note{position:absolute;left:120px;top:892px;width:1600px;font:400 var(--fs-note)/1.7 var(--sans);color:var(--stone)}
+.bk-note b{font-weight:500;color:var(--ink)}
+.bk-side{position:absolute;left:1268px;top:456px;width:540px}
+.bk-side h3{font:500 17px/1.3 var(--sans);letter-spacing:.16em;color:var(--stone);margin-bottom:16px}
+.bk-side .ph{position:relative;width:540px;height:300px;margin-top:8px}
+.bk-side .ph-cap{margin-top:10px;font:400 17px/1.4 var(--sans);color:var(--stone)}
+.items2{position:absolute;left:120px;top:452px;width:1040px}
+.i2{border-top:1px solid var(--rule);padding:22px 0 20px}
+.i2:last-child{border-bottom:1px solid var(--rule)}
+.i2 .t{font:700 30px/1.3 var(--serif);color:var(--ink)}
+.i2 .d{margin-top:10px;font:400 21px/1.65 var(--sans);color:var(--stone)}
+.i2 .d b{font-weight:500;color:var(--ink)}
+
+/* —— 相片佔位 —— */
+.ph{position:absolute;overflow:hidden;background:var(--ph-bg);border:2px dashed var(--ph-line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .ph-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:500 var(--fs-note)/1.5 var(--sans);color:var(--ph-ink);white-space:nowrap}
+.ph .ph-tag small{display:block;font:400 16px/1.6 var(--sans);color:var(--ph-ink-2)}
+.ph.has-img{border:0;background:#000}
+.ph.has-img .ph-tag{display:none}
+
+/* —— 相片集（G 鍵） —— */
+#gallery{position:absolute;inset:0;z-index:60;display:none;color:#F1EFE8;opacity:0;transition:opacity 260ms ease}
+#gallery.on{display:block}
+#gallery.in{opacity:1}
+#gallery .g-bg{position:absolute;inset:0}
+/* 淡入淡出由 #gallery 整層負責；子元素不要再各自設 opacity 轉場，否則關閉時會出現相片殘留 */
+#gallery[data-sky=night] .g-bg{background:linear-gradient(180deg,rgba(4,11,24,.975),rgba(11,28,54,.975))}
+#gallery[data-sky=dawn] .g-bg{background:linear-gradient(180deg,rgba(20,27,46,.975),rgba(58,35,24,.975))}
+#gallery[data-sky=day] .g-bg{background:linear-gradient(180deg,rgba(10,26,24,.975),rgba(21,50,45,.975))}
+#gallery .g-title{position:absolute;left:140px;top:38px;font:500 var(--fs-body)/1.25 var(--sans);color:rgba(241,239,232,.92);letter-spacing:.04em}
+#gallery .g-close{position:absolute;right:140px;top:42px;font:400 var(--fs-note)/1.3 var(--sans);color:rgba(241,239,232,.62)}
+#gallery .g-stage{position:absolute;left:140px;top:92px;width:1640px;height:718px;display:flex;align-items:center;justify-content:center}
+#gallery .g-stage img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity 260ms ease;box-shadow:0 40px 90px -50px #000}
+#gallery .g-plate{position:absolute;left:140px;bottom:152px}
+#gallery .g-cap{font:500 var(--fs-body)/1.3 var(--sans);color:#F1EFE8}
+#gallery .g-meta{margin-top:6px;font:400 var(--fs-note)/1.4 var(--num);color:rgba(241,239,232,.66);letter-spacing:.08em}
+#gallery .g-strip{position:absolute;left:140px;right:140px;bottom:38px;height:96px;display:flex;gap:8px;justify-content:center}
+#gallery .g-strip .t{flex:none;width:var(--tw,96px);height:96px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);opacity:.42;transition:opacity 240ms ease,outline-color 240ms ease;outline:3px solid transparent;outline-offset:1px}
+#gallery .g-strip .t:hover{opacity:.8}
+#gallery .g-strip .t.cur{opacity:1;outline-color:var(--gold-mid)}
+#gallery .g-strip img{width:100%;height:100%;object-fit:cover;display:block}
+#g-hint{position:absolute;right:300px;bottom:24px;font:400 var(--fs-note)/1.3 var(--sans);color:var(--stone);opacity:0;transition:opacity 300ms ease;pointer-events:none;z-index:20}
+#g-hint.on{opacity:.72}
+
+/* —— 北斗七星導航 —— */
+#nav{position:absolute;right:64px;bottom:22px;width:208px;height:96px;z-index:20}
+#nav .ln{stroke:var(--stone);stroke-width:1.2;opacity:.35;fill:none}
+#nav .ln-pol{stroke-dasharray:3 5}
+#nav .st{cursor:pointer}
+#nav .st circle{fill:transparent;stroke:var(--stone);stroke-width:1.6;transition:all 400ms ease}
+#nav .st.seen circle{fill:var(--stone);fill-opacity:.45;stroke-opacity:.6}
+#nav .st .halo{fill:none;stroke:none;r:0}
+#nav .st.cur circle{fill:var(--accent,var(--teal));stroke:var(--accent,var(--teal));r:9}
+#nav .st.cur .halo{stroke:var(--accent,var(--teal));stroke-width:1.2;opacity:.45;r:16}
+#nav .st.off{cursor:default;opacity:.35}
+#nav .pol path{fill:none;stroke:var(--stone);stroke-width:1.6}
+#nav .pol.cur path{fill:var(--gold-mid);stroke:var(--gold-mid)}
+#nav .sub{fill:none;stroke:var(--accent,var(--teal));stroke-width:1.6;opacity:0;transition:opacity 300ms}
+#nav .st.cur.sub2 .sub{opacity:1}
+#nav-tip{position:absolute;right:292px;bottom:58px;font:400 var(--fs-note)/1.3 var(--sans);color:var(--stone);opacity:0;transition:opacity .2s;z-index:20;white-space:nowrap}
+#nav-tip.on{opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* —— 靜態／降低動態 —— */
+.static *,.static *::before{transition:none!important;animation:none!important}
+.static #dome-star{r:5}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.past{transform:none!important}
+  #dome-star{r:5}
+  .b-svg path{stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="sky sky-day" data-sky="day"></div>
+  <div class="sky sky-dawn" data-sky="dawn"></div>
+  <div class="sky sky-night" data-sky="night"></div>
+  <svg id="stars" width="1920" height="1080" aria-hidden="true"></svg>
+
+  <!-- P0 封面 · 星夜 -->
+  <section class="slide cover" data-sky="night" data-page="0" data-label="封面">
+    <img class="logo" src="assets/msc-logo.png" alt="澳門科學館">
+    <p class="kicker">2027　澳門北斗航天大賽</p>
+    <h1 class="title">比賽介紹</h1>
+    <div class="rule"></div>
+    <p class="sub"><span>為甚麼辦這場比賽</span><span>五個賽項</span><span>賽期與報名</span></p>
+    <div class="building" aria-label="澳門科學館線稿">
+      <svg class="b-svg" viewBox="0 0 1800 514" aria-hidden="true"><g id="bld"></g><circle id="dome-star" cx="945" cy="292" r="0"/></svg>
+    </div>
+    <p class="meta">2026 年 12 月　澳門科學館</p>
+  </section>
+
+  <!-- P1 開場 · 星夜 -->
+  <section class="slide opener" data-sky="night" data-page="1" data-label="開場" data-accent="#B8862B">
+    <p class="band">開場</p>
+    <h2 class="o-big">我們用了三年，<br>把北斗從天上<br>帶進課室。</h2>
+    <div class="o-rule"></div>
+    <p class="o-sub">兩萬公里高空的衛星，可以近到就在學生手上的定位裝置裡。</p>
+  </section>
+
+  <!-- P2 三年普及 · 星夜 -->
+  <section class="slide teach" data-sky="night" data-page="2" data-label="三年普及" data-accent="#B8862B">
+    <p class="band">我們做了甚麼<b>／</b>科學普及</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:288px">三年間，我們上了 308 場北斗課</h2>
+    <p class="h2" style="top:384px">不是挑選出來的尖子，是一整個年級的學生</p>
+    <div class="bars" id="bars">
+      <div class="base"></div>
+      <div class="bar" style="left:40px;--h:36px"><i></i><p class="v"><span class="num-roll" data-count="22" data-delay="420" data-dur="700">0</span></p><p class="y">2023</p><p class="u">22 場</p></div>
+      <div class="bar" style="left:240px;--h:174px"><i></i><p class="v"><span class="num-roll" data-count="105" data-delay="720" data-dur="900">0</span></p><p class="y">2024</p><p class="u">105 場</p></div>
+      <div class="bar" style="left:440px;--h:300px"><i></i><p class="v"><span class="num-roll" data-count="181" data-delay="1020" data-dur="1100">0</span></p><p class="y">2025</p><p class="u">181 場</p></div>
+    </div>
+    <div class="total">
+      <p class="k"><span class="num-roll" data-count="9654" data-delay="1240" data-dur="1600">0</span><small>人次</small></p>
+      <p class="u">大部分是第一次接觸衛星導航的初三學生</p>
+      <p class="n">2023 年 9 月起，北斗普及課程經教青局審視後納入<b>「學生科技教育普及計劃」</b>，成為初三學生到科學館參與的課內活動選項。</p>
+      <p class="r">今日在座不少學校的學生，其實已經上過</p>
+    </div>
+    <p class="foot">2023–2025 年普及課程場次與人次。計劃屬自願報名，學校及教師按自身情況安排，數字逐年增長。</p>
+  </section>
+
+  <!-- B1 備答：數據口徑 · 星夜 -->
+  <section class="slide backup" data-sky="night" data-page="2" data-backup="1" data-label="數據口徑（備答）" data-accent="#B8862B">
+    <p class="band">備答<em>答問用</em></p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:268px;font-size:58px">數字的口徑</h2>
+    <div class="dtable">
+      <div class="row hd"><p>年度</p><p>場次</p><p>人次</p><p>範圍</p></div>
+      <div class="row"><p>2023（9 月起）</p><p class="n">22</p><p class="n">730</p><p class="s">普及課程・學生科技教育普及計劃</p></div>
+      <div class="row"><p>2024</p><p class="n">105</p><p class="n">3,338</p><p class="s">同上</p></div>
+      <div class="row"><p>2025</p><p class="n">181</p><p class="n">5,586</p><p class="s">同上</p></div>
+      <div class="row"><p>小計</p><p class="n">308</p><p class="n">9,654</p><p class="s">2023–2025 普及課程累計</p></div>
+      <div class="row"><p>2026</p><p class="n">—</p><p class="n">3,805</p><p class="s">三線合計：科學普及計劃 1,434／青年科技村 1,475／館校合作及團體參觀 896</p></div>
+    </div>
+    <p class="bk-note">兩個數字<b>不可相加</b>：前者只計普及課程，後者為 2026 年三條線合計，範圍不同。因此主講頁只使用 2023–2025 普及課程一組，避免口徑混用。另：四期北斗師資培訓累計 74 名導師（13＋16＋25＋20）。</p>
+  </section>
+
+  <!-- P3 首屆 · 星夜 -->
+  <section class="slide first" data-sky="night" data-page="3" data-label="首屆大賽" data-accent="#B8862B">
+    <p class="band">去年，第一屆<b>／</b>2025／2026 學年</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:280px">首屆 <em class="fig">231</em> 隊、<em class="fig">355</em> 人報名</h2>
+    <p class="h2" style="top:392px">五個賽項，與今屆相同；辦過一次，我們知道學生會卡在哪裡</p>
+    <div class="evline">
+      <p>北斗定位闖關　·　北斗智慧生活實踐　·　北斗智慧時空創想畫　·　北斗智慧時空創意小論文　·　北斗無人機編程應用創意賽</p>
+    </div>
+    <div class="ph" data-src="photos/2026/first-01.jpg,photos/first-year-01.jpg" data-photo="first" data-gallery="first"><div class="ph-tag">首屆大賽相片<small>待補　photos/2026/first-01.jpg</small></div></div>
+    <p class="ph-cap">首屆「澳門北斗航天大賽」</p>
+    <p class="foot">報名人數為去除重複報名及跨項去重後的人數。首屆由澳門科學館發起並承辦，與三層課程在內容上銜接。</p>
+  </section>
+
+  <!-- B2 備答：首屆與學生作品 · 星夜 -->
+  <section class="slide backup" data-sky="night" data-page="3" data-backup="1" data-label="首屆與學生作品（備答）" data-accent="#B8862B">
+    <p class="band">備答<em>答問用</em></p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:268px;font-size:58px">首屆之後，學生做過甚麼</h2>
+    <div class="items2">
+      <div class="i2">
+        <p class="t">城迹 CityTrace</p>
+        <p class="d">以微控制器整合北斗定位模組與 NFC：遊人進入預設景點的地理圍欄後，掛件自動發出提示，手機輕觸掛件即可跳轉至該景點的導覽頁。已在澳門科學館、觀音蓮花苑及澳門文化中心三處完成實地測試。</p>
+      </div>
+      <div class="i2">
+        <p class="t">基於北斗智慧時間的生態觀察平台</p>
+        <p class="d">把關注點由位置服務延伸到北斗的時間服務。</p>
+      </div>
+    </div>
+    <div class="bk-side">
+      <h3>青年科技村「進階應用」學員</h3>
+      <div class="ph" data-src="photos/2026/work-01.jpg,photos/kj-dev-01.jpg" data-photo="kj"><div class="ph-tag">相片</div></div>
+      <p class="ph-cap">學員進行北斗應用開發（2026）</p>
+    </div>
+    <p class="bk-note">上述為課程專題，<b>不是大賽作品</b>，說明時要分清楚。如被問到首屆有多少學校與作品，答「稍後由負責同事提供準確數字」。</p>
+  </section>
+
+  <!-- P4 以賽代練 · 破曉 -->
+  <section class="slide why" data-sky="dawn" data-page="4" data-label="以賽代練" data-accent="#D9822B">
+    <p class="band">為甚麼是比賽<b>／</b>以賽代練</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:272px">課堂教「懂」，比賽練「用」</h2>
+    <p class="h2" style="top:368px">課堂給方法，比賽給一個非解不可的問題</p>
+    <div class="cmp" id="cmp">
+      <div class="col lesson">
+        <h3>課堂上　學生問：這個步驟怎樣做</h3>
+        <div class="r"><em></em><p>理解定位原理</p></div>
+        <div class="r"><em></em><p>用定位終端實測，取得坐標</p></div>
+        <div class="r"><em></em><p>記錄數據，完成指定任務</p></div>
+      </div>
+      <div class="mid">
+        <p class="lab">以賽代練</p>
+        <svg viewBox="0 0 124 62" aria-hidden="true"><path d="M2 31 L98 31 M78 12 L100 31 L78 50"/></svg>
+      </div>
+      <div class="col">
+        <h3>比賽裡　學生問：我這個想法行不行</h3>
+        <div class="r"><em></em><p>由一個自己關心的問題出發</p></div>
+        <div class="r"><em></em><p>設計方案，決定用哪一項技術</p></div>
+        <div class="r"><em></em><p>做出來，測試，按結果改進</p></div>
+        <div class="r"><em></em><p>講清楚為甚麼這樣做、有甚麼限制</p></div>
+      </div>
+    </div>
+    <p class="take">由「讀坐標」走到<b>「用坐標」</b>。</p>
+    <p class="foot">兩者分工；課堂打底，比賽把所學用出去。</p>
+  </section>
+
+  <!-- P5 五個賽項 · 破曉 -->
+  <section class="slide events" data-sky="dawn" data-page="5" data-label="2027 五個賽項" data-accent="#D9822B">
+    <p class="band">2027 五個賽項<b>／</b>五條路</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:272px">看你喜歡哪一種做法</h2>
+    <p class="h2" style="top:368px">由動手操作，到觀察提案、圖像、研究與編程</p>
+    <div class="cards" id="cards">
+      <div class="card">
+        <p class="no">01</p>
+        <p class="t">北斗<br>定位闖關</p>
+        <p class="d">在戶外任務中操作定位設備，體驗如何用位置資料找目標。</p>
+        <p class="m"><i>落手做</i>戶外任務</p>
+      </div>
+      <div class="card">
+        <p class="no">02</p>
+        <p class="t">北斗智慧<br>生活實踐</p>
+        <p class="d">從校園、社區或家居觀察出發，提出可以回應實際需要的方案。</p>
+        <p class="m"><i>由身邊起</i>提出方案</p>
+      </div>
+      <div class="card">
+        <p class="no">03</p>
+        <p class="t">北斗智慧時空<br>創想畫</p>
+        <p class="d">用圖像表達對衛星導航和未來生活的想像。</p>
+        <p class="m"><i>畫出來</i>圖像表達</p>
+      </div>
+      <div class="card">
+        <p class="no">04</p>
+        <p class="t">北斗智慧時空<br>創意小論文</p>
+        <p class="d">圍繞北斗應用提出研究問題，用資料和論證說明構想。</p>
+        <p class="m"><i>研究</i>提問與論證</p>
+      </div>
+      <div class="card">
+        <p class="no">05</p>
+        <p class="t">北斗無人機編程<br>應用創意賽</p>
+        <p class="d">把衛星導航的應用情境帶進編程和操控任務，練習規劃、測試和調整。</p>
+        <p class="m"><i>寫程式</i>規劃與操控</p>
+      </div>
+    </div>
+    <p class="foot">各賽項的參賽資格、組別、提交要求及評審準則，以官方活動網頁及章程為準；詳細規則稍後由負責同事說明。</p>
+  </section>
+
+  <!-- P6 三個目標 · 破曉 -->
+  <section class="slide goals-slide" data-sky="dawn" data-page="6" data-label="三個共同目標" data-accent="#D9822B">
+    <p class="band">五個賽項，三樣共同的東西</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:272px">我們希望學生帶走三樣東西</h2>
+    <p class="h2" style="top:368px">這三樣，賽後仍然用得著</p>
+    <div class="goals" id="goals">
+      <div class="goal">
+        <p class="h">把航天<br>講得具體</p>
+        <p class="b">讓學生明白<b>衛星訊號如何變成可用的資訊</b>——不是背誦衛星數目，而是知道手上的坐標是怎樣來的。</p>
+      </div>
+      <div class="goal">
+        <p class="h">解難</p>
+        <p class="b">練習觀察和提問，自己找資料，提出方案，再<b>按結果改進</b>。比賽沒有標準答案，只有比較好的答案。</p>
+      </div>
+      <div class="goal">
+        <p class="h">表達<br>與協作</p>
+        <p class="b">畫出構想、寫下證據，或者向評審解釋設計選擇時，要把<b>自己怎樣想、怎樣做、方案有甚麼限制</b>交代清楚。</p>
+      </div>
+    </div>
+    <p class="foot">以上三項為五個賽項共同指向的教育目標。</p>
+  </section>
+
+  <!-- P7 安排 · 白晝 -->
+  <section class="slide sched" data-sky="day" data-page="7" data-label="賽期與報名" data-accent="#00AF9B">
+    <p class="band">安排<b>／</b>賽期與報名</p>
+    <div class="paper"></div>
+    <h2 class="h1" style="top:272px">2027 年 3 月至 5 月</h2>
+    <p class="h2" style="top:368px">頒獎禮暫定 6 月下旬</p>
+    <div class="tl" id="tl">
+      <div class="line solid"></div>
+      <div class="line dash"></div>
+      <div class="node" style="left:90px"></div>
+      <div class="node" style="left:520px"></div>
+      <div class="node" style="left:950px"></div>
+      <div class="node plan" style="left:1400px"></div>
+      <div class="lb" style="left:90px"><b>3 月</b><span>賽期開始</span></div>
+      <div class="lb" style="left:520px"><b>4 月</b><span>比賽進行</span></div>
+      <div class="lb" style="left:950px"><b>5 月</b><span>賽期結束</span></div>
+      <div class="lb plan" style="left:1400px"><b>6 月下旬</b><span>頒獎禮</span></div>
+      <div class="tag" style="left:1400px">暫定</div>
+    </div>
+    <p class="plan-note">各賽項的詳細規則、報名方法與確實日期，<b>稍後由負責同事向大家詳細說明</b>；報名及各賽項日期以官方活動網頁公布為準。</p>
+    <p class="foot">實線＝已定賽期範圍　虛線＝暫定</p>
+  </section>
+
+  <!-- P8 結語 · 白晝 -->
+  <section class="slide close" data-sky="day" data-page="8" data-label="結語" data-accent="#00AF9B">
+    <p class="band">結語</p>
+    <div class="paper"></div>
+    <h2 class="c-big">把學到的，<br>用在一個<br>自己關心的問題上。</h2>
+    <p class="c-sub">2027 澳門北斗航天大賽</p>
+    <p class="thanks">多謝各位</p>
+    <svg id="dipper" viewBox="0 0 800 580" role="img" aria-label="北斗七星連線，指向北極星 2027"></svg>
+  </section>
+  <svg id="nav" viewBox="0 0 260 120" role="navigation" aria-label="頁面導航（北斗七星）"></svg>
+  <p id="nav-tip"></p>
+  <p id="g-hint">按 G 看全部相片</p>
+</div>
+
+<script src="assets/building-paths.js"></script>
+<script src="photos/photos.js"></script>
+<script src="notes.js"></script>
+<script>
+(()=>{
+const stage=document.getElementById('stage');
+const isStatic=/[?&]static/.test(location.search);
+if(isStatic)document.documentElement.classList.add('static');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+const NS='http://www.w3.org/2000/svg';
+let seed=17;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* 星空 */
+const stars=document.getElementById('stars');
+for(let i=0;i<210;i++){
+  const c=document.createElementNS(NS,'circle');
+  const y=rnd()*1080,r=rnd()<.08?1.9:rnd()*1.1+.4;
+  c.setAttribute('cx',(rnd()*1920).toFixed(1));c.setAttribute('cy',y.toFixed(1));
+  c.setAttribute('r',r.toFixed(2));c.setAttribute('fill','#F4F1E6');
+  c.setAttribute('opacity',(.22+rnd()*.6*(1-y/1400)).toFixed(2));
+  stars.appendChild(c);}
+
+/* 封面線稿：由左至右逐筆描出，最後圓頂亮起一粒星 */
+(function(){
+  const g=document.getElementById('bld'),P=window.BUILDING_PATHS||[];
+  if(!g||!P.length)return;
+  const SPAN=2100;
+  P.forEach(([d,L])=>{
+    const e=document.createElementNS(NS,'path');
+    e.setAttribute('d',d);e.style.setProperty('--len',L+1);
+    const x0=+d.slice(1).split(' ')[0];
+    e.style.setProperty('--d',Math.round(x0/1800*SPAN*0.78)+'ms');
+    e.style.setProperty('--dur',Math.round(380+Math.min(900,L*2.2))+'ms');
+    g.appendChild(e);});
+})();
+
+/* 數字滾動 */
+if(!isStatic&&!reduce)document.documentElement.classList.add('js');
+const easeOut=t=>1-Math.pow(1-t,3);
+function roll(el,to,dur,delay){
+  const fmt=n=>n.toLocaleString('en-US');
+  if(isStatic||reduce){el.textContent=fmt(to);return;}
+  el.textContent='0';
+  const t0=performance.now()+delay;
+  (function f(now){
+    const t=Math.min(1,Math.max(0,(now-t0)/dur));
+    el.textContent=fmt(Math.round(to*easeOut(t)));
+    if(t<1)requestAnimationFrame(f);
+  })(performance.now());}
+function playCounts(sl){
+  sl.querySelectorAll('.num-roll[data-count]').forEach(el=>{
+    roll(el,+el.dataset.count,+(el.dataset.dur||1200),+(el.dataset.delay||0));});}
+
+/* 相片：有檔就用，無檔保留佔位框 */
+document.querySelectorAll('.ph[data-src]').forEach(ph=>{
+  const list=ph.dataset.src.split(',').map(t=>t.trim()).filter(Boolean);
+  (function tryAt(k){
+    if(k>=list.length)return;            /* 全部找不到：保留虛線佔位框 */
+    const im=new Image();
+    im.onload=()=>{ph.classList.add('has-img');
+      const old=ph.querySelector('img');if(old)old.remove();
+      const i=document.createElement('img');i.src=list[k];i.alt='';ph.appendChild(i);};
+    im.onerror=()=>tryAt(k+1);
+    im.src=list[k];
+  })(0);});
+
+/* 結語：北斗七星連線，指向北極星 2027 */
+const Dipper=(function(){
+  const svg=document.getElementById('dipper');if(!svg)return {play(){},stop(){}};
+  const S=[[560,290],[550,430],[410,458],[345,362],[230,342],[130,312],[46,360]];
+  const names=['天樞','天璇','天璣','天權','玉衡','開陽','搖光'];
+  const pol=[578,40];
+  let h='',d=0;
+  const seg=(a,b)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    h+='<line class="dl" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="--len:'+len+';--d:'+(400+d*160)+'ms"/>';d++;};
+  for(let i=0;i<6;i++)seg(S[i],S[i+1]);
+  seg(S[3],S[0]);
+  S.forEach((p,i)=>{h+='<circle class="dp" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i<4?10:9)+'" style="--d:'+(200+i*140)+'ms"/>'+
+    '<text class="dn" x="'+p[0]+'" y="'+(p[1]+40)+'" text-anchor="middle" style="--d:'+(200+i*140)+'ms">'+names[i]+'</text>';});
+  h+='<line class="pointer" x1="'+S[0][0]+'" y1="'+S[0][1]+'" x2="'+pol[0]+'" y2="'+(pol[1]+26)+'" style="--d:1800ms"/>';
+  h+='<g class="pol" style="--d:2300ms"><path class="polaris" d="M'+pol[0]+' '+(pol[1]-26)+
+     ' L'+(pol[0]+7)+' '+(pol[1]-7)+' L'+(pol[0]+26)+' '+pol[1]+' L'+(pol[0]+7)+' '+(pol[1]+7)+
+     ' L'+pol[0]+' '+(pol[1]+26)+' L'+(pol[0]-7)+' '+(pol[1]+7)+' L'+(pol[0]-26)+' '+pol[1]+
+     ' L'+(pol[0]-7)+' '+(pol[1]-7)+' Z"/><text class="pl" x="'+(pol[0]+46)+'" y="'+(pol[1]+22)+'">2027</text>'+
+     '<text class="pls" x="'+(pol[0]+48)+'" y="'+(pol[1]+60)+'">北極星・下一步</text></g>';
+  svg.innerHTML=h;
+  return {
+    play(){svg.classList.remove('on');
+      if(isStatic||reduce){svg.classList.add('on');return;}
+      void svg.getBoundingClientRect();
+      requestAnimationFrame(()=>svg.classList.add('on'));},
+    stop(){}};
+})();
+
+/* 頁序 */
+const slides=[...document.querySelectorAll('.slide')];
+const skies=[...document.querySelectorAll('.sky')];
+const STARS=[[206,58],[204,92],[160,100],[138,72],[100,66],[64,58],[24,72]];
+const NAMES=['開場','三年普及','首屆大賽','以賽代練','2027 五個賽項','三個共同目標','賽期與報名','結語'];
+const nav=document.getElementById('nav'),tip=document.getElementById('nav-tip');
+nav.innerHTML='<path class="ln" d="M'+STARS.map(p=>p.join(' ')).join(' L')+' L'+STARS[3].join(' ')+'"/>'+
+  '<path class="ln ln-pol" d="M206 58 L232 16"/>';
+const pageToSlide=p=>slides.findIndex(s=>+s.dataset.page===p&&!s.dataset.backup);
+STARS.forEach((p,i)=>{const g=document.createElementNS(NS,'g');
+  g.setAttribute('class','st');g.dataset.page=i+1;
+  g.innerHTML='<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6"/>'+
+    '<circle class="sub" cx="'+(p[0]+13)+'" cy="'+(p[1]-11)+'" r="3.5"/>';
+  nav.appendChild(g);});
+const polG=document.createElementNS(NS,'g');polG.setAttribute('class','pol st');polG.dataset.page=8;
+polG.innerHTML='<path d="M236 4 L239 13 L248 16 L239 19 L236 28 L233 19 L224 16 L233 13 Z"/>';
+nav.appendChild(polG);
+nav.querySelectorAll('.st').forEach(g=>{const p=+g.dataset.page,idx=pageToSlide(p);
+  if(idx<0){g.classList.add('off');return;}
+  g.addEventListener('mouseenter',()=>{tip.textContent=NAMES[p-1]||'';tip.classList.add('on')});
+  g.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  g.addEventListener('click',()=>go(idx));});
+
+const live=document.createElement('p');live.className='sr-only';live.setAttribute('aria-live','polite');
+stage.appendChild(live);
+slides.forEach(s=>{s.setAttribute('role','group');s.setAttribute('aria-roledescription','投影片');
+  s.setAttribute('aria-label',s.dataset.label);});
+
+/* 講稿視窗（S 鍵） */
+const Notes=(function(){
+  const N=window.SPEAKER_NOTES||[];let w=null,t0=null,iv=0,cur=0;
+  const sec=t=>parseInt(t)||0;
+  function target(i){let t=0;
+    for(let k=0;k<=i;k++){if(slides[k].dataset.backup)continue;t+=sec((N[k]||{}).t)+(k>0?3:0);}
+    return t;}
+  const mmss=x=>Math.floor(x/60)+':'+String(Math.round(x)%60).padStart(2,'0');
+  function nextBackup(from){for(let i=from+1;i<slides.length;i++){
+    if(slides[i].dataset.backup)return i;if(!slides[i].dataset.backup)break;}return -1;}
+  function html(i){const n=N[i]||{};const el=t0?Math.floor((Date.now()-t0)/1000):0;
+    const tg=target(i),late=el>tg+15,bk=nextBackup(i);
+    return '<h1 style="font:500 26px sans-serif;margin:0 0 6px">'+(i+1)+'／'+slides.length+'　'+slides[i].dataset.label+'</h1>'+
+      '<p style="font:400 17px sans-serif;color:#556;margin:0 0 18px">'+
+      (slides[i].dataset.backup?'備答頁（答問用，不計時）':'主講頁')+'　｜　本頁建議 '+(n.t||'—')+
+      '　｜　已用 <b style="color:'+(late?'#B3261E':'#14212B')+'">'+mmss(el)+'</b> ／ 目標 '+mmss(tg)+'</p>'+
+      '<div style="font:400 24px/1.75 sans-serif">'+(n.s||'（本頁無講稿）')+'</div>'+
+      (n.bs?'<details style="margin-top:18px;color:#556"><summary style="font:400 17px sans-serif;cursor:pointer">時間不夠時：精簡講稿（約 '+(n.b||'')+'）</summary><div style="font:500 24px/1.75 sans-serif;margin-top:10px">'+n.bs+'</div></details>':'')+
+      '<p style="font:400 15px sans-serif;color:#667;margin-top:24px">下一頁：'+
+      (i<slides.length-1?slides[i+1].dataset.label:'（完）')+
+      (bk>=0?'　｜　備答頁：按 <b>B</b>':'')+
+      (slides[i].querySelector('.ph[data-gallery]')?'　｜　按 <b>G</b> 看相片集（'+((window.PHOTOS_GALLERY||{})[slides[i].querySelector('.ph[data-gallery]').dataset.gallery]||[]).length+' 張）':'')+'</p>';}
+  return {
+    set(i){cur=i;if(w&&!w.closed)w.document.body.innerHTML=html(i);},
+    toggle(){if(w&&!w.closed){w.close();w=null;clearInterval(iv);return;}
+      w=window.open('','msc-notes','width=900,height=760');if(!w)return;
+      t0=t0||Date.now();w.document.title='講稿';
+      w.document.body.style.cssText='margin:30px;background:#fff;color:#14212B';
+      w.document.body.innerHTML=html(cur);
+      clearInterval(iv);iv=setInterval(()=>{if(w&&!w.closed)w.document.body.innerHTML=html(cur);},1000);}
+  };
+})();
+
+/* ============ 相片集（G 鍵）：把 photos/photos.js 的清單鋪成可翻看的相片集 ============ */
+const Gallery=(function(){
+  const box=document.createElement('div');
+  box.id='gallery';box.setAttribute('role','dialog');box.setAttribute('aria-label','相片集');
+  box.innerHTML='<div class="g-bg"></div><p class="g-title"></p><p class="g-close">← → 翻看　G 或 Esc 返回</p>'+
+    '<div class="g-stage"><img alt=""></div>'+
+    '<div class="g-plate"><p class="g-cap"></p><p class="g-meta"></p></div>'+
+    '<div class="g-strip"></div>';
+  stage.appendChild(box);
+
+  const img=box.querySelector('.g-stage img'),strip=box.querySelector('.g-strip'),
+        capEl=box.querySelector('.g-cap'),metaEl=box.querySelector('.g-meta'),
+        titleEl=box.querySelector('.g-title');
+  let items=[],k=0,opened=false,tm=[],gen=0;
+
+  function preload(i){
+    const it=items[(i+items.length)%items.length];
+    if(!it)return;
+    const p=new Image();p.src=it.file;
+  }
+  function paint(){
+    const it=items[k];if(!it)return;
+    const my=++gen;
+    img.style.opacity=0;
+    img.onload=()=>{if(my===gen)img.style.opacity=1;};
+    img.onerror=()=>{if(my===gen){img.style.opacity=0;
+      metaEl.textContent=(k+1)+' ／ '+items.length+'　（找不到檔案）';}};
+    img.src=it.file;
+    capEl.textContent=it.caption||'';
+    metaEl.textContent=(k+1)+' ／ '+items.length;
+    [...strip.children].forEach((t,i)=>t.classList.toggle('cur',i===k));
+    preload(k+1);preload(k-1);
+  }
+  function step(d){if(!items.length)return;k=(k+d+items.length)%items.length;paint();}
+
+  return {
+    get open(){return opened;},
+    show(slide){
+      if(opened||!slide)return false;
+      const ph=slide.querySelector('.ph[data-gallery]');
+      if(!ph)return false;
+      const list=(window.PHOTOS_GALLERY||{})[ph.dataset.gallery]||[];
+      if(!list.length)return false;
+      items=list;k=0;tm.forEach(clearTimeout);tm=[];
+      box.dataset.sky=slide.dataset.sky||'night';
+      titleEl.textContent=(slide.dataset.label||'')+'・相片集';
+      const tw=Math.min(160,Math.floor((1640-8*(items.length-1))/items.length));
+      strip.style.setProperty('--tw',Math.max(56,tw)+'px');
+      strip.innerHTML=items.map((it,i)=>
+        '<div class="t" data-i="'+i+'"><img src="'+it.file+'" alt=""></div>').join('');
+      [...strip.children].forEach(t=>t.addEventListener('click',e=>{
+        e.stopPropagation();k=+t.dataset.i;paint();}));
+      opened=true;box.classList.add('on');box.classList.remove('in');paint();
+      if(isStatic||reduce){box.classList.add('in');}
+      else{void box.offsetWidth;      /* 先以 opacity:0 完成一次排版，再播淡入；不依賴 rAF，較穩定 */
+        box.classList.add('in');}
+      return true;
+    },
+    hide(){
+      if(!opened)return;
+      opened=false;gen++;
+      tm.forEach(clearTimeout);tm=[];
+      box.classList.remove('in');
+      if(isStatic||reduce){box.classList.remove('on');return;}
+      tm.push(setTimeout(()=>{if(!opened)box.classList.remove('on');},280));
+    },
+    step
+  };
+})();
+{
+  const g=document.getElementById('gallery');
+  if(g)g.addEventListener('click',()=>Gallery.hide());
+}
+document.querySelectorAll('.ph[data-gallery]').forEach(ph=>{
+  ph.style.cursor='zoom-in';
+  ph.addEventListener('click',e=>{e.stopPropagation();Gallery.show(ph.closest('.slide'));});
+});
+
+let cur=-1;
+function nextBackupStep(from){
+  if(from<0)return -1;
+  if(slides[from].dataset.backup)return -1;
+  const nx=slides[from+1];
+  return (nx&&nx.dataset.backup)?from+1:-1;}
+
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  const fwd=i>cur;
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',fwd?k<i:k<i);});
+  if(!fwd)slides.forEach((s,k)=>{if(k>i)s.classList.remove('past')});
+
+  const sk=slides[i].dataset.sky;
+  skies.forEach(s=>s.classList.toggle('on',s.dataset.sky===sk));
+  document.getElementById('stars').classList.toggle('on',sk==='night');
+
+  const page=+slides[i].dataset.page,acc=slides[i].dataset.accent||'#00AF9B';
+  nav.style.setProperty('--accent',acc);
+  nav.querySelectorAll('.st').forEach(g=>{const p=+g.dataset.page;
+    const isCur=(p===page)&&page>0;
+    g.classList.toggle('cur',isCur);
+    g.classList.toggle('seen',p<page&&!g.classList.contains('off'));
+    g.classList.toggle('sub2',isCur&&!!slides[i].dataset.backup);});
+
+  if(page===0){const b=slides[i].querySelector('.building');
+    if(b)setTimeout(()=>b.classList.add('drawn'),isStatic?0:350);}
+
+  playCounts(slides[i]);
+  ['.bars','.cards','.goals','.tl','.cmp'].forEach(sel=>{
+    const e=slides[i].querySelector(sel);if(!e)return;
+    e.classList.remove('on');void e.offsetWidth;e.classList.add('on');});
+
+  if(page===8)Dipper.play();else Dipper.stop();
+  const gh=document.getElementById('g-hint');
+  if(gh){const has=!!slides[i].querySelector('.ph[data-gallery]');
+    gh.classList.toggle('on',has&&!isStatic);}
+  Gallery.hide();
+
+  slides.forEach((s,k)=>{const o=k===i;s.setAttribute('aria-hidden',o?'false':'true');s.inert=!o;});
+  live.textContent='第 '+(i+1)+' 頁，共 '+slides.length+' 頁：'+slides[i].dataset.label;
+  cur=i;Notes.set(i);
+  history.replaceState(null,'','#'+(i+1));
+  try{localStorage.setItem('msc-competition-pos',i)}catch(e){}
+}
+
+/* 方向鍵翻頁：跳過備答頁（備答頁只由 B 鍵或數字鍵進入） */
+function step(dir){let i=cur+dir;while(i>=0&&i<slides.length&&slides[i].dataset.backup)i+=dir;return i;}
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(Gallery.open){
+    if(k==='Escape'||k==='g'||k==='G'){Gallery.hide();}
+    else if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();Gallery.step(1);}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();Gallery.step(-1);}
+    return;}
+  if(k==='g'||k==='G'){Gallery.show(slides[cur]);return;}
+  if(k==='s'||k==='S'){Notes.toggle();return;}
+  if(k==='b'||k==='B'){const t=nextBackupStep(cur);if(t>=0)go(t);return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(step(1));}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(step(-1));}
+  else if(k==='Home')go(0);
+  else if(k==='End')go(slides.length-1);
+  else if(/^[0-9]$/.test(k)){const t=(k==='0')?0:pageToSlide(+k);if(t>=0)go(t);}
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+stage.addEventListener('click',e=>{if(Gallery.open||e.target.closest('#nav')||e.target.closest('.ph[data-gallery]'))return;go(step(1))});
+
+const h=parseInt(location.hash.slice(1));
+let start=Number.isFinite(h)?h-1:0;
+if(!location.hash){try{start=+(localStorage.getItem('msc-competition-pos')||0)}catch(e){}}
+document.fonts.ready.then(()=>go(start));
+})();
+</script>
+</body>
+</html>

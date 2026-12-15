@@ -1,0 +1,11 @@
+# 執行期暫存
+shots/
+*.miora
+
+# 中間產物（HTML 只是轉 docx 的來源，不發佈）
+output/brief-compose/
+
+# 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini
