@@ -110,20 +110,19 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .first .ph{left:1268px;top:478px;width:540px;height:400px}
 .first .ph-cap{position:absolute;left:1268px;top:892px;width:540px;font:400 var(--fs-note)/1.4 var(--sans);color:var(--stone)}
 
-/* —— P4 以賽代練 —— */
-.cmp{position:absolute;left:120px;top:474px;width:1680px;display:grid;grid-template-columns:1fr 200px 1fr;align-items:start}
+/* —— P4 為甚麼要比賽 —— */
+.cmp{position:absolute;left:120px;top:440px;width:1680px;display:grid;grid-template-columns:1fr 200px 1fr;align-items:start}
 .cmp .col h3{font:500 21px/1.3 var(--sans);letter-spacing:.04em;color:var(--stone);margin-bottom:18px;height:28px}
-.cmp .col .r{display:flex;align-items:center;gap:20px;height:84px;border-top:1px solid var(--rule)}
+.cmp .col .r{display:flex;align-items:center;gap:20px;height:104px;border-top:1px solid var(--rule)}
 .cmp .col .r:last-child{border-bottom:1px solid var(--rule)}
 .cmp .col .r em{flex:0 0 44px;height:3px;background:var(--gold-mid);font-style:normal}
 .cmp .col.lesson .r em{background:var(--night-mute)}
 .cmp .col.lesson .r p{color:var(--stone)}
 .cmp .col .r p{font:400 26px/1.35 var(--sans);color:var(--ink)}
-.cmp .mid{display:flex;flex-direction:column;align-items:center;padding-top:150px}
-.cmp .mid .lab{font:600 var(--fs-note)/1.3 var(--sans);color:var(--dawn-deep);letter-spacing:.1em;white-space:nowrap}
+.cmp .mid{display:flex;flex-direction:column;align-items:center;padding-top:196px}
 .cmp .mid svg{width:124px;height:62px;margin-top:16px;overflow:visible}
 .cmp .mid svg path{fill:none;stroke:var(--dawn-deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.take{position:absolute;left:120px;top:876px;width:1500px;font:500 32px/1.5 var(--serif);color:var(--ink)}
+.take{position:absolute;left:120px;top:862px;width:1500px;font:500 32px/1.5 var(--serif);color:var(--ink)}
 .take b{color:var(--dawn-deep);font-weight:700}
 .js .cmp .col .r{opacity:.15;transition:opacity 600ms ease}
 .js .cmp.on .col .r{opacity:1}
@@ -365,12 +364,11 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <p class="bk-note">上述為課程專題，<b>不是大賽作品</b>，說明時要分清楚。如被問到首屆有多少學校與作品，答「稍後由負責同事提供準確數字」。</p>
   </section>
 
-  <!-- P4 以賽代練 · 破曉 -->
-  <section class="slide why" data-sky="dawn" data-page="4" data-label="以賽代練" data-accent="#D9822B">
-    <p class="band">為甚麼是比賽<b>／</b>以賽代練</p>
+  <!-- P4 為甚麼要比賽 · 破曉 -->
+  <section class="slide why" data-sky="dawn" data-page="4" data-label="為甚麼要比賽" data-accent="#D9822B">
+    <p class="band">為甚麼是比賽</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:272px">課堂教「懂」，比賽練「用」</h2>
-    <p class="h2" style="top:368px">課堂給方法，比賽給一個非解不可的問題</p>
     <div class="cmp" id="cmp">
       <div class="col lesson">
         <h3>課堂上　學生問：這個步驟怎樣做</h3>
@@ -379,19 +377,16 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
         <div class="r"><em></em><p>記錄數據，完成指定任務</p></div>
       </div>
       <div class="mid">
-        <p class="lab">以賽代練</p>
         <svg viewBox="0 0 124 62" aria-hidden="true"><path d="M2 31 L98 31 M78 12 L100 31 L78 50"/></svg>
       </div>
       <div class="col">
         <h3>比賽裡　學生問：我這個想法行不行</h3>
         <div class="r"><em></em><p>由一個自己關心的問題出發</p></div>
-        <div class="r"><em></em><p>設計方案，決定用哪一項技術</p></div>
-        <div class="r"><em></em><p>做出來，測試，按結果改進</p></div>
+        <div class="r"><em></em><p>設計方案，做出來，按結果改進</p></div>
         <div class="r"><em></em><p>講清楚為甚麼這樣做、有甚麼限制</p></div>
       </div>
     </div>
     <p class="take">由「讀坐標」走到<b>「用坐標」</b>。</p>
-    <p class="foot">兩者分工；課堂打底，比賽把所學用出去。</p>
   </section>
 
   <!-- P5 五個賽項 · 破曉 -->
@@ -576,7 +571,7 @@ const Dipper=(function(){
 const slides=[...document.querySelectorAll('.slide')];
 const skies=[...document.querySelectorAll('.sky')];
 const STARS=[[206,58],[204,92],[160,100],[138,72],[100,66],[64,58],[24,72]];
-const NAMES=['開場','三年普及','首屆大賽','以賽代練','2027 五個賽項','三個共同目標','結語'];
+const NAMES=['開場','三年普及','首屆大賽','為甚麼要比賽','2027 五個賽項','三個共同目標','結語'];
 const nav=document.getElementById('nav'),tip=document.getElementById('nav-tip');
 nav.innerHTML='<path class="ln" d="M'+STARS.map(p=>p.join(' ')).join(' L')+' L'+STARS[3].join(' ')+'"/>'+
   '<path class="ln ln-pol" d="M206 58 L232 16"/>';
