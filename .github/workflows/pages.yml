@@ -1,0 +1,66 @@
+name: Deploy deck
+
+# main 發佈在根目錄；alt-visual 發佈在 /alt/，方便兩套視覺並排比較。
+# 註：github-pages 環境有 branch policy，只允許由 main 部署，
+#     所以 alt-visual 的改動也要推 main（或手動執行本工作流）才會更新 /alt/。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Checkout alt-visual
+        uses: actions/checkout@v4
+        with:
+          ref: alt-visual
+          path: alt
+
+      - name: Assemble site
+        run: |
+          set -e
+          rm -rf out && mkdir -p out
+          rsync -a --exclude='.git' site/ out/
+          rm -rf out/alt
+          mkdir -p out/alt
+          rsync -a --exclude='.git' alt/ out/alt/
+          rm -rf out/alt/.github
+          : > out/alt/.nojekyll
+          du -sh out
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
