@@ -90,9 +90,11 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .bar{position:absolute;bottom:0;width:150px}
 .bar i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:linear-gradient(180deg,var(--gold-lt),var(--gold-mid));transform-origin:bottom}
 .js .bar i{transform:scaleY(0);transition:transform 900ms var(--ease)}
+/* .base 是第 1 個子元素，所以四根柱是 nth-child(2)–(5) */
 .js .bars.on .bar:nth-child(2) i{transform:none;transition-delay:300ms}
-.js .bars.on .bar:nth-child(3) i{transform:none;transition-delay:520ms}
-.js .bars.on .bar:nth-child(4) i{transform:none;transition-delay:740ms}
+.js .bars.on .bar:nth-child(3) i{transform:none;transition-delay:480ms}
+.js .bars.on .bar:nth-child(4) i{transform:none;transition-delay:660ms}
+.js .bars.on .bar:nth-child(5) i{transform:none;transition-delay:840ms}
 .bar .v{position:absolute;left:0;right:0;bottom:calc(var(--h) + 16px);text-align:center;font:600 44px/1 var(--num);color:var(--gold-deep)}
 .bar .y{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font:500 var(--fs-note)/1 var(--sans);color:var(--stone)}
 
