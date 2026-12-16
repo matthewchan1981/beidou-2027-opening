@@ -75,7 +75,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .js .o-rule{transform:scaleX(0);transition:transform 1200ms var(--ease) 500ms}
 .js .opener.active .o-rule{transform:none}
 
-/* —— P2 三年普及 —— */
+/* —— P2 四年普及 —— */
 .bars{position:absolute;left:120px;top:520px;width:660px;height:380px}
 .bars .base{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
 .bar{position:absolute;bottom:0;width:150px}
@@ -87,6 +87,9 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .bar .v{position:absolute;left:0;right:0;bottom:calc(var(--h) + 16px);text-align:center;font:600 44px/1 var(--num);color:var(--gold-deep)}
 .bar .y{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font:500 var(--fs-note)/1 var(--sans);color:var(--stone)}
 .bar .u{position:absolute;left:0;right:0;bottom:-62px;text-align:center;font:400 17px/1 var(--sans);color:var(--mute-2)}
+.bar .u.alt{color:var(--gold-deep);font-weight:500}
+.bar.alt i{background:repeating-linear-gradient(135deg,rgba(233,196,106,.92) 0 5px,rgba(201,150,46,.40) 5px 10px);
+  box-shadow:inset 0 0 0 1.5px var(--gold-mid)}
 .total{position:absolute;left:900px;top:496px;width:820px}
 .total .k{font:600 128px/1 var(--num);color:var(--gold-deep);letter-spacing:-.01em;white-space:nowrap}
 .total .k small{font:500 var(--fs-body)/1.2 var(--sans);color:var(--ink);margin-left:12px;letter-spacing:0}
@@ -279,24 +282,25 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <p class="o-sub">兩萬公里高空的衛星，可以近到就在學生手上的定位裝置裡。</p>
   </section>
 
-  <!-- P2 三年普及 · 星夜 -->
-  <section class="slide teach" data-sky="night" data-page="2" data-label="三年普及" data-accent="#B8862B">
+  <!-- P2 四年普及 · 星夜 -->
+  <section class="slide teach" data-sky="night" data-page="2" data-label="四年普及" data-accent="#B8862B">
     <div class="paper"></div>
-    <h2 class="h1" style="top:288px">三年間，我們上了 308 場北斗課</h2>
+    <h2 class="h1" style="top:288px">四年間，這門課沒有停過</h2>
     <p class="h2" style="top:384px">不是挑選出來的尖子，是一整個年級的學生</p>
     <div class="bars" id="bars">
       <div class="base"></div>
-      <div class="bar" style="left:40px;--h:36px"><i></i><p class="v"><span class="num-roll" data-count="22" data-delay="420" data-dur="700">0</span></p><p class="y">2023</p><p class="u">22 場</p></div>
-      <div class="bar" style="left:240px;--h:174px"><i></i><p class="v"><span class="num-roll" data-count="105" data-delay="720" data-dur="900">0</span></p><p class="y">2024</p><p class="u">105 場</p></div>
-      <div class="bar" style="left:440px;--h:300px"><i></i><p class="v"><span class="num-roll" data-count="181" data-delay="1020" data-dur="1100">0</span></p><p class="y">2025</p><p class="u">181 場</p></div>
+      <div class="bar" style="left:0;--h:39px"><i></i><p class="v"><span class="num-roll" data-count="730" data-delay="420" data-dur="700">0</span></p><p class="y">2023</p><p class="u">普及課程</p></div>
+      <div class="bar" style="left:170px;--h:179px"><i></i><p class="v"><span class="num-roll" data-count="3338" data-delay="700" data-dur="900">0</span></p><p class="y">2024</p><p class="u">普及課程</p></div>
+      <div class="bar" style="left:340px;--h:300px"><i></i><p class="v"><span class="num-roll" data-count="5586" data-delay="980" data-dur="1100">0</span></p><p class="y">2025</p><p class="u">普及課程</p></div>
+      <div class="bar alt" style="left:510px;--h:204px"><i></i><p class="v"><span class="num-roll" data-count="3805" data-delay="1260" data-dur="1000">0</span></p><p class="y">2026</p><p class="u alt">三線合計</p></div>
     </div>
     <div class="total">
-      <p class="k"><span class="num-roll" data-count="9654" data-delay="1240" data-dur="1600">0</span><small>人次</small></p>
-      <p class="u">大部分是第一次接觸衛星導航的初三學生</p>
+      <p class="k"><span class="num-roll" data-count="13459" data-delay="1500" data-dur="1700">0</span><small>人次</small></p>
+      <p class="u">2023–2026 累計；大部分是第一次接觸衛星導航的初三學生</p>
       <p class="n">2023 年 9 月起，北斗普及課程經教青局審視後納入<b>「學生科技教育普及計劃」</b>，成為初三學生到科學館參與的課內活動選項。</p>
       <p class="r">今日在座不少學校的學生，其實已經上過</p>
     </div>
-    <p class="foot">2023–2025 年普及課程場次與人次。計劃屬自願報名，學校及教師按自身情況安排，數字逐年增長。</p>
+    <p class="foot">2023–2025 為普及課程人次；2026 為普及課程、青年科技村、館校合作及團體參觀三線合計，範圍較廣。計劃屬自願報名，學校及教師按自身情況安排。</p>
   </section>
 
   <!-- B1 備答：數據口徑 · 星夜 -->
@@ -552,7 +556,7 @@ const Dipper=(function(){
 const slides=[...document.querySelectorAll('.slide')];
 const skies=[...document.querySelectorAll('.sky')];
 const STARS=[[206,58],[204,92],[160,100],[138,72],[100,66],[64,58],[24,72]];
-const NAMES=['開場','三年普及','首屆大賽','為甚麼要比賽','2027 五個賽項','三個共同目標','結語'];
+const NAMES=['開場','四年普及','首屆大賽','為甚麼要比賽','2027 五個賽項','三個共同目標','結語'];
 const nav=document.getElementById('nav'),tip=document.getElementById('nav-tip');
 nav.innerHTML='<path class="ln" d="M'+STARS.map(p=>p.join(' ')).join(' L')+' L'+STARS[3].join(' ')+'"/>'+
   '<path class="ln ln-pol" d="M206 58 L232 16"/>';

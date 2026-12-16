@@ -5,6 +5,9 @@ shots/
 # 中間產物（HTML 只是轉 docx 的來源，不發佈）
 output/brief-compose/
 
+# Word 暫存鎖檔
+~$*
+
 # 系統檔
 .DS_Store
 Thumbs.db
