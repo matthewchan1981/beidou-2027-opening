@@ -1,10 +1,12 @@
 name: Deploy deck
 
 # main 發佈在根目錄；alt-visual 發佈在 /alt/，方便兩套視覺並排比較。
+# 註：github-pages 環境有 branch policy，只允許由 main 部署，
+#     所以 alt-visual 的改動也要推 main（或手動執行本工作流）才會更新 /alt/。
 
 on:
   push:
-    branches: [main, alt-visual]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
