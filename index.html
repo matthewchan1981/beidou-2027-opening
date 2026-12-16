@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 澳門北斗航天大賽｜比賽介紹</title>
+<title>2027 澳門北斗航天大賽｜比賽講解會</title>
 <style>
 @font-face{font-family:"MSC Serif";src:url(fonts/serif-tc.woff2) format("woff2");font-weight:200 900;font-display:block}
 @font-face{font-family:"MSC Sans";src:url(fonts/sans-tc.woff2) format("woff2");font-weight:100 900;font-display:block}
@@ -48,10 +48,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .slide.past{transform:translateY(-70px)}
 .paper{position:absolute;left:0;right:0;top:168px;bottom:0;background:var(--paper);
   clip-path:polygon(0 104px,56px 0,100% 0,100% 100%,0 100%)}
-.band{position:absolute;left:120px;top:60px;font:500 var(--fs-body)/1.3 var(--sans);letter-spacing:.04em}
-.band b{font-weight:400;opacity:.7;margin:0 .5em}
-.backup .band{color:#F2F6FA}
-.teach .band,.first .band,.why .band,.events .band,.goals-slide .band{color:#F2F6FA}
 .h1{position:absolute;left:120px;font:700 var(--fs-title)/1.18 var(--serif);letter-spacing:.01em}
 .h2{position:absolute;left:120px;font:500 var(--fs-lead)/1.4 var(--serif);color:var(--stone)}
 .foot{position:absolute;left:120px;bottom:48px;max-width:1560px;font:400 var(--fs-note)/1.5 var(--sans);color:var(--stone)}
@@ -59,11 +55,8 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 /* —— P0 封面 —— */
 .cover .logo{position:absolute;left:120px;top:92px;height:56px;filter:brightness(0) invert(1);opacity:.92}
 .cover .kicker{position:absolute;left:124px;top:298px;white-space:nowrap;font:500 var(--fs-body)/1.25 var(--sans);letter-spacing:.30em;color:var(--gold-lt)}
-.cover .title{position:absolute;left:116px;top:330px;font:700 var(--fs-display)/1.1 var(--serif);color:#F4F8FC}
-.cover .rule{position:absolute;left:120px;top:598px;width:420px;height:5px;background:linear-gradient(90deg,var(--gold-lt),var(--gold-deep))}
-.cover .sub{position:absolute;left:120px;top:642px;font:400 32px/1.75 var(--sans);color:#DCE7F2;letter-spacing:.06em}
-.cover .sub span{display:block;padding-left:28px;position:relative}
-.cover .sub span::before{content:"";position:absolute;left:0;top:.82em;width:10px;height:10px;border-radius:50%;background:var(--gold-lt)}
+.cover .title{position:absolute;left:116px;top:336px;font:700 var(--fs-display)/1.1 var(--serif);color:#F4F8FC;white-space:nowrap;letter-spacing:.01em}
+.cover .rule{position:absolute;left:120px;top:516px;width:420px;height:5px;background:linear-gradient(90deg,var(--gold-lt),var(--gold-deep))}
 .cover .meta{position:absolute;left:120px;top:880px;font:400 var(--fs-body)/1.6 var(--sans);color:var(--night-ink-lt)}
 .building{position:absolute;left:0;top:512px;width:1920px;height:568px;
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 34%,#000 64%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 34%,#000 64%)}
@@ -76,7 +69,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 @keyframes domestar{0%{r:0}55%{r:9}100%{r:5}}
 
 /* —— P1 開場（滿版文字） —— */
-.opener .band{color:rgba(244,248,252,.78)}
 .o-big{position:absolute;left:116px;top:280px;width:1560px;font:700 104px/1.28 var(--serif);color:#F4F8FC;letter-spacing:.01em}
 .o-sub{position:absolute;left:120px;top:800px;width:1320px;font:400 34px/1.6 var(--sans);color:var(--night-ink-lt)}
 .o-rule{position:absolute;left:120px;top:750px;width:360px;height:3px;background:var(--gold-lt);transform-origin:left}
@@ -178,7 +170,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .js #dipper.on .pol{opacity:1;transform:none}
 
 /* —— 備答頁 —— */
-.backup .band em{font-style:normal;color:#F3D9A8;border:1.5px dashed rgba(233,196,106,.75);padding:3px 8px;margin-left:12px;font-size:16px}
 .dtable{position:absolute;left:120px;top:456px;width:1040px}
 .dtable .row{display:grid;grid-template-columns:190px 120px 160px 1fr;align-items:center;height:72px;border-top:1px solid var(--rule)}
 .dtable .row:last-child{border-bottom:1px solid var(--rule)}
@@ -272,10 +263,9 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   <!-- P0 封面 · 星夜 -->
   <section class="slide cover" data-sky="night" data-page="0" data-label="封面">
     <img class="logo" src="assets/msc-logo.png" alt="澳門科學館">
-    <p class="kicker">2027　澳門北斗航天大賽</p>
-    <h1 class="title">比賽介紹</h1>
+    <p class="kicker">比賽講解會</p>
+    <h1 class="title">2027 澳門北斗航天大賽</h1>
     <div class="rule"></div>
-    <p class="sub"><span>為甚麼辦這場比賽</span><span>五個賽項</span><span>2027，賽場見</span></p>
     <div class="building" aria-label="澳門科學館線稿">
       <svg class="b-svg" viewBox="0 0 1800 514" aria-hidden="true"><g id="bld"></g><circle id="dome-star" cx="945" cy="292" r="0"/></svg>
     </div>
@@ -284,7 +274,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P1 開場 · 星夜 -->
   <section class="slide opener" data-sky="night" data-page="1" data-label="開場" data-accent="#B8862B">
-    <p class="band">開場</p>
     <h2 class="o-big">我們用了三年，<br>把北斗從天上<br>帶進課室。</h2>
     <div class="o-rule"></div>
     <p class="o-sub">兩萬公里高空的衛星，可以近到就在學生手上的定位裝置裡。</p>
@@ -292,7 +281,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P2 三年普及 · 星夜 -->
   <section class="slide teach" data-sky="night" data-page="2" data-label="三年普及" data-accent="#B8862B">
-    <p class="band">我們做了甚麼<b>／</b>科學普及</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:288px">三年間，我們上了 308 場北斗課</h2>
     <p class="h2" style="top:384px">不是挑選出來的尖子，是一整個年級的學生</p>
@@ -313,7 +301,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- B1 備答：數據口徑 · 星夜 -->
   <section class="slide backup" data-sky="night" data-page="2" data-backup="1" data-label="數據口徑（備答）" data-accent="#B8862B">
-    <p class="band">備答<em>答問用</em></p>
     <div class="paper"></div>
     <h2 class="h1" style="top:268px;font-size:58px">數字的口徑</h2>
     <div class="dtable">
@@ -329,7 +316,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P3 首屆 · 星夜 -->
   <section class="slide first" data-sky="night" data-page="3" data-label="首屆大賽" data-accent="#B8862B">
-    <p class="band">去年，第一屆<b>／</b>2025／2026 學年</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:280px">首屆 <em class="fig">231</em> 隊、<em class="fig">355</em> 人報名</h2>
     <p class="h2" style="top:392px">五個賽項與今屆相同；辦過一次，學生會卡在哪裡、老師帶隊更有把握</p>
@@ -343,7 +329,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- B2 備答：首屆與學生作品 · 星夜 -->
   <section class="slide backup" data-sky="night" data-page="3" data-backup="1" data-label="首屆與學生作品（備答）" data-accent="#B8862B">
-    <p class="band">備答<em>答問用</em></p>
     <div class="paper"></div>
     <h2 class="h1" style="top:268px;font-size:58px">首屆之後，學生做過甚麼</h2>
     <div class="items2">
@@ -366,7 +351,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P4 為甚麼要比賽 · 破曉 -->
   <section class="slide why" data-sky="dawn" data-page="4" data-label="為甚麼要比賽" data-accent="#D9822B">
-    <p class="band">為甚麼是比賽</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:272px">課堂教「懂」，比賽練「用」</h2>
     <div class="cmp" id="cmp">
@@ -391,7 +375,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P5 五個賽項 · 破曉 -->
   <section class="slide events" data-sky="dawn" data-page="5" data-label="2027 五個賽項" data-accent="#D9822B">
-    <p class="band">2027 五個賽項<b>／</b>五條路</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:272px">看你喜歡哪一種做法</h2>
     <p class="h2" style="top:368px">由動手操作，到觀察提案、圖像、研究與編程</p>
@@ -432,7 +415,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P6 三個目標 · 破曉 -->
   <section class="slide goals-slide" data-sky="dawn" data-page="6" data-label="三個共同目標" data-accent="#D9822B">
-    <p class="band">五個賽項，三樣共同的東西</p>
     <div class="paper"></div>
     <h2 class="h1" style="top:272px">我們希望學生帶走三樣東西</h2>
     <p class="h2" style="top:368px">這三樣，賽後仍然用得著</p>
@@ -455,7 +437,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- P8 結語 · 白晝 -->
   <section class="slide close" data-sky="day" data-page="7" data-label="結語" data-accent="#00AF9B">
-    <p class="band">結語</p>
     <div class="paper"></div>
     <h2 class="c-big">把學到的，<br>用在一個<br>自己關心的問題上。</h2>
     <p class="c-sub">2027 澳門北斗航天大賽</p>
