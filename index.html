@@ -10,27 +10,84 @@
 @font-face{font-family:"MSC Num";src:url(fonts/barlow-500.woff2) format("woff2");font-weight:500;font-display:block}
 @font-face{font-family:"MSC Num";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:block}
 :root{
-  --ink:#14212B;--stone:#45525A;--paper:#FAFBFA;--rule:#D9DEDC;
-  --teal:#00AF9B;--teal-deep:#0A6E64;--blue:#0290C5;
-  --night:#13294A;--gold:#B8862B;--gold-lt:#E9C46A;--gold-mid:#C9962E;--gold-deep:#8A5F0E;
-  --dawn:#D9822B;--dawn-deep:#9C4F12;
+  /* —— 原始色票（主題無關） —— */
+  --gold:#B8862B;--gold-lt:#E9C46A;--gold-mid:#C9962E;
+  --teal:#00AF9B;--blue:#0290C5;--dawn:#D9822B;--night:#13294A;
   --serif:"MSC Serif","Noto Serif TC","PMingLiU",serif;
   --sans:"MSC Sans","Noto Sans TC","JhengHei",sans-serif;
   --num:"MSC Num","Bahnschrift",sans-serif;
   --fs-display:116px;--fs-title:72px;--fs-lead:40px;--fs-body:28px;--fs-note:20px;
   --t:900ms;--ease:cubic-bezier(.22,.7,.18,1);
+  --ph-line:#AFC0BB;
+  --stage-bg:#05080D;--mute-1:#B9C0C4;--mute-2:#8C9AA6;
+}
+
+/* ================= 主題 A：天文台（本分支預設） =================
+   把整份簡報當成一份「觀測記錄」：穹頂座標網格、十字刻度、儀器面板。
+   文字一律淺色，對比由面板承擔，所以天色可以整段偏暗。 */
+#stage[data-theme=dark]{
+  --ink:#E9F1F9;--stone:#9AAFC5;--rule:rgba(134,172,210,.20);--paper:rgba(7,13,22,.72);
+  --panel:rgba(11,21,34,.66);--panel-2:rgba(9,17,28,.42);--panel-ln:rgba(134,172,210,.18);
+  --gold-deep:#E8C577;--dawn-deep:#F2AC6C;--teal-deep:#41CDB8;
+  --stage-fill:#04080F;
+  --night-1:#02060C;--night-2:#071322;--night-3:#0C1E33;
+  --night-ink-lt:#CBDEEE;--night-line:#8CA6C3;--night-mute:#7E93AB;
+  --dawn-1:#0D1727;--dawn-2:#2A2C44;--dawn-3:#6E4A50;--dawn-4:#BA8062;
+  --day-1:#101F31;--day-2:#1D3550;--day-3:#3E6288;
+  --ph-bg:rgba(120,162,204,.055);--ph-ink:#829FBB;--ph-ink-2:#5F7893;
+  --tbc-ink:#F0C98A;--tbc-line:rgba(232,197,119,.62);
+  --grid-1:rgba(122,162,204,.055);--grid-2:rgba(140,184,228,.12);
+  --hud:#6E8AA6;--band-ink:#A8C0D7;
+}
+
+/* ================= 主題 B：紙本（原有外觀，按 T 切換） ================= */
+#stage[data-theme=light]{
+  --ink:#14212B;--stone:#45525A;--rule:#D9DEDC;--paper:#FAFBFA;
+  --panel:#FFFFFF;--panel-2:#FFFFFF;--panel-ln:rgba(0,0,0,.10);
+  --gold-deep:#8A5F0E;--dawn-deep:#9C4F12;--teal-deep:#0A6E64;
+  --stage-fill:#FAFBFA;
   --night-1:#071222;--night-2:#0E2140;--night-3:#163056;
   --night-ink-lt:#CFE0F0;--night-line:#9FB4CF;--night-mute:#8FA2BB;
   --dawn-1:#1E2C4C;--dawn-2:#8E5A6A;--dawn-3:#E8945E;--dawn-4:#F6D3A2;
   --day-1:#D7EFEA;--day-2:#EAF6F3;--day-3:#F8FBFA;
-  --ph-bg:#E9EEEC;--ph-line:#AFC0BB;--ph-ink:#5B7A73;--ph-ink-2:#7C918C;
+  --ph-bg:#E9EEEC;--ph-ink:#5B7A73;--ph-ink-2:#7C918C;
   --tbc-ink:#9A3B1E;--tbc-line:#C9785E;
-  --stage-bg:#0E1418;--mute-1:#B9C0C4;--mute-2:#9AA7A3;
+  --grid-1:transparent;--grid-2:transparent;
+  --hud:#8FA0B0;--band-ink:#14212B;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:var(--stage-bg);overflow:hidden}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--paper)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--stage-fill);color:var(--ink)}
+
+/* —— 觀測層：穹頂網格、刻度、角標 —— */
+#obs{position:absolute;inset:0;z-index:4;pointer-events:none}
+.obs-mw{position:absolute;left:-30%;top:-40%;width:170%;height:150%;opacity:0;transition:opacity 1600ms ease;z-index:0;
+  background:radial-gradient(46% 30% at 62% 44%,rgba(150,182,214,.14),rgba(120,150,190,.05) 46%,transparent 72%);
+  transform:rotate(-24deg);pointer-events:none}
+#stage[data-theme=dark] .obs-mw{opacity:1}
+.obs-ruler{position:absolute;left:0;right:0;top:0;height:26px;opacity:0;transition:opacity 900ms ease}
+#stage[data-theme=dark] .obs-ruler{opacity:.9}
+.obs-ruler i{position:absolute;top:0;width:1px;background:var(--grid-2)}
+.obs-ruler i.mj{height:11px;top:6px;background:var(--grid-2)}
+.obs-ruler i.mn{height:5px;top:12px;background:var(--grid-1)}
+.obs-hl{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(140,184,228,.22) 18%,rgba(140,184,228,.28) 50%,rgba(140,184,228,.22) 82%,transparent);opacity:0;transition:opacity 900ms ease}
+#stage[data-theme=dark] .obs-hl{opacity:1}
+.obs-br{position:absolute;width:34px;height:34px;opacity:0;transition:opacity 900ms ease}
+#stage[data-theme=dark] .obs-br{opacity:.42}
+.obs-br::before,.obs-br::after{content:"";position:absolute;background:var(--grid-2)}
+.obs-br::before{width:34px;height:1px;top:0;left:0}
+.obs-br::after{width:1px;height:34px;top:0;left:0}
+.obs-br.tl{left:40px;top:40px}
+.obs-br.tr{right:40px;top:40px;transform:scaleX(-1)}
+.obs-br.bl{left:40px;bottom:40px;transform:scaleY(-1)}
+.obs-br.br{right:40px;bottom:40px;transform:scale(-1,-1)}
+.obs-hud{position:absolute;right:64px;top:46px;text-align:right;opacity:0;transition:opacity 600ms ease}
+#stage[data-theme=dark] .obs-hud{opacity:1}
+#stage[data-theme=dark] .obs-hud.dim{opacity:.38}
+.obs-hud .k{font:500 15px/1.4 var(--sans);letter-spacing:.28em;color:var(--hud)}
+.obs-hud .v{margin-top:8px;font:500 21px/1.2 var(--num);letter-spacing:.14em;color:#C6D8E9}
+.obs-hud .s{margin-top:6px;font:400 15px/1.5 var(--sans);letter-spacing:.06em;color:var(--hud)}
 
 /* —— 天空 —— */
 .sky{position:absolute;inset:0;opacity:0;transition:opacity var(--t) ease}
@@ -38,8 +95,18 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .sky-day{background:linear-gradient(180deg,var(--day-1) 0%,var(--day-2) 46%,var(--day-3) 100%)}
 .sky-night{background:linear-gradient(180deg,var(--night-1) 0%,var(--night-2) 60%,var(--night-3) 100%)}
 .sky-dawn{background:linear-gradient(180deg,var(--dawn-1) 0%,var(--dawn-2) 45%,var(--dawn-3) 78%,var(--dawn-4) 100%)}
+/* 天文台主題：天色不鋪滿全屏，而是壓成 168px 的地平線光帶——
+   抬頭看到的是窗外的天色變化，房間本身仍然是暗的。 */
+#stage[data-theme=dark] .sky-night{background:linear-gradient(180deg,
+  #02060C 0%,#040A13 7%,#08121F 13%,#0A1726 18%,#081524 30%,#050E1B 55%,#02060C 100%)}
+#stage[data-theme=dark] .sky-dawn{background:linear-gradient(180deg,
+  #08111F 0%,#1C2134 6%,#3E2C34 10%,#7A4536 12.8%,#A96E48 15%,#6A4236 20%,#2C2333 32%,#101A2A 56%,#070E1A 100%)}
+#stage[data-theme=dark] .sky-day{background:linear-gradient(180deg,
+  #102235 0%,#1E3A59 6%,#3A6285 10.5%,#5586A8 13.5%,#456E92 17%,#24405E 26%,#12233A 44%,#0A1626 70%,#060F1B 100%)}
 #stars{position:absolute;inset:0;opacity:0;transition:opacity var(--t) ease}
 #stars.on{opacity:1}
+#stage[data-theme=dark] #stars{opacity:.26}
+#stage[data-theme=dark] #stars.on{opacity:1}
 
 /* —— 頁 —— */
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(70px);
@@ -48,7 +115,18 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .slide.past{transform:translateY(-70px)}
 .paper{position:absolute;left:0;right:0;top:168px;bottom:0;background:var(--paper);
   clip-path:polygon(0 104px,56px 0,100% 0,100% 100%,0 100%)}
-.band{position:absolute;left:120px;top:60px;font:500 var(--fs-body)/1.3 var(--sans);letter-spacing:.04em}
+/* 天文台主題：紙面改為整片儀器玻璃，保留 168px 的「地平線」，上緣加一道髮絲光 */
+#stage[data-theme=dark] .paper{clip-path:none;top:168px;border-top:1px solid var(--panel-ln);
+  background-image:
+    linear-gradient(rgba(140,184,228,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,184,228,.055) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(9,17,28,.80) 0%,rgba(6,11,19,.90) 58%,rgba(5,10,17,.94) 100%);
+  background-size:120px 120px,120px 120px,auto;
+  background-position:-1px -1px,-1px -1px,0 0;
+  box-shadow:0 -80px 130px -80px rgba(0,0,0,.95),0 -1px 0 0 rgba(150,196,238,.12)}
+#stage[data-theme=dark][data-sky=dawn] .paper{box-shadow:0 -80px 130px -80px rgba(0,0,0,.95),0 -1px 0 0 rgba(238,166,104,.42),0 -26px 70px -34px rgba(196,118,66,.55)}
+#stage[data-theme=dark][data-sky=day] .paper{box-shadow:0 -80px 130px -80px rgba(0,0,0,.95),0 -1px 0 0 rgba(146,204,232,.46),0 -26px 70px -34px rgba(74,146,190,.5)}
+.band{position:absolute;left:120px;top:60px;font:500 var(--fs-body)/1.3 var(--sans);letter-spacing:.04em;color:var(--band-ink)}
 .band b{font-weight:400;opacity:.7;margin:0 .5em}
 .backup .band{color:#F2F6FA}
 .teach .band,.first .band,.why .band,.events .band,.goals-slide .band{color:#F2F6FA}
@@ -129,7 +207,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
 /* —— P5 五賽項 —— */
 .cards{position:absolute;left:120px;top:470px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
-.card{position:relative;padding:28px 24px 96px;background:#fff;border:1px solid var(--rule);min-height:424px}
+.card{position:relative;padding:28px 24px 96px;background:var(--panel);border:1px solid var(--rule);min-height:424px}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--gold-mid)}
 .card .no{font:500 var(--fs-note)/1 var(--num);color:var(--gold-deep);letter-spacing:.1em}
 .card .t{margin-top:16px;font:700 33px/1.34 var(--serif);color:var(--ink)}
@@ -252,6 +330,54 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 #nav-tip.on{opacity:1}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+
+/* —— 天文台主題：各頁微調 —— */
+#stage[data-theme=dark] .bars .base{background:rgba(134,172,210,.26)}
+#stage[data-theme=dark] .bar i{background:linear-gradient(180deg,#F4D794,var(--gold-mid));box-shadow:0 0 22px -6px rgba(232,197,119,.55)}
+#stage[data-theme=dark] .bar .v{color:var(--gold-deep);text-shadow:0 0 24px rgba(232,197,119,.35)}
+#stage[data-theme=dark] .total .k{color:var(--gold-deep);text-shadow:0 0 40px rgba(232,197,119,.28)}
+#stage[data-theme=dark] .total .u{border-top-color:var(--rule)}
+#stage[data-theme=dark] .total .r{border-left-color:var(--gold-mid);color:#EFCE8B}
+#stage[data-theme=dark] .card{background:linear-gradient(180deg,rgba(24,40,62,.88),rgba(12,22,36,.82));
+  border-color:rgba(140,182,224,.28);
+  box-shadow:0 30px 60px -40px #000, inset 0 1px 0 rgba(180,214,244,.14)}
+#stage[data-theme=dark] .card .t{color:#EDF4FB}
+#stage[data-theme=dark] .card .d{color:#C3D4E4}
+#stage[data-theme=dark] .card::before{background:linear-gradient(90deg,#F7DFA6,#E0AE45);box-shadow:0 0 22px -4px rgba(233,196,106,.7)}
+#stage[data-theme=dark] .goal{border-top-color:var(--gold-lt);border-top-width:4px;
+  box-shadow:0 -10px 26px -18px rgba(233,196,106,.85),inset 0 1px 0 rgba(233,196,106,.22)}
+#stage[data-theme=dark] .goal .b{color:#B9CBDD}
+#stage[data-theme=dark] .goal .b b{color:#EAF2FA}
+#stage[data-theme=dark] .cmp .col.lesson .r em{background:rgba(150,186,222,.5)}
+#stage[data-theme=dark] .cmp .col.lesson .r p{color:#9FB4C9}
+#stage[data-theme=dark] .cmp .col h3{color:#8FA6BC}
+#stage[data-theme=dark] .cmp .mid svg path{stroke:var(--dawn-deep);filter:drop-shadow(0 0 10px rgba(242,172,108,.45))}
+#stage[data-theme=dark] .take{color:#E6EFF8}
+#stage[data-theme=dark] .take b{color:#F2AC6C}
+#stage[data-theme=dark] .evline{border-left-color:var(--gold-mid)}
+#stage[data-theme=dark] .evline p{color:#CFDEEB}
+#stage[data-theme=dark] .first .ph-cap,#stage[data-theme=dark] .ph-cap{color:#9AAFC5}
+#stage[data-theme=dark] .close .next{border-left-color:var(--rule);color:#9AAFC5}
+#stage[data-theme=dark] .thanks{color:#41CDB8;text-shadow:0 0 30px rgba(65,205,184,.35)}
+#stage[data-theme=dark] #dipper .dl{stroke:#41CDB8;opacity:.5}
+#stage[data-theme=dark] #dipper .dp{fill:#DDEBF8}
+#stage[data-theme=dark] #dipper .dn{fill:#8FA6BC}
+#stage[data-theme=dark] #dipper .pl{fill:var(--gold-deep);filter:drop-shadow(0 0 16px rgba(232,197,119,.4))}
+#stage[data-theme=dark] #dipper .pls{fill:#9AAFC5}
+#stage[data-theme=dark] #dipper .polaris{fill:var(--gold-lt)}
+#stage[data-theme=dark] #nav .ln{stroke:#7E93AB}
+#stage[data-theme=dark] #nav .st circle{stroke:#7E93AB}
+#stage[data-theme=dark] #nav .st.seen circle{fill:#7E93AB;fill-opacity:.4}
+#stage[data-theme=dark] #nav .pol path{stroke:#7E93AB}
+#stage[data-theme=dark] .dtable .row{border-top-color:var(--rule)}
+#stage[data-theme=dark] .dtable .row:last-child{border-bottom-color:var(--rule)}
+#stage[data-theme=dark] .dtable p{color:#D5E3F0}
+#stage[data-theme=dark] .items2 .i2,#stage[data-theme=dark] .i2{border-top-color:var(--rule)}
+#stage[data-theme=dark] .i2 .d{color:#A9BED2}
+#stage[data-theme=dark] .bk-note{color:#9FB4C9}
+#stage[data-theme=dark] .cover .building{opacity:.9}
+#stage[data-theme=dark] #g-hint,#stage[data-theme=dark] #nav-tip{color:#8FA6BC}
+
 /* —— 靜態／降低動態 —— */
 .static *,.static *::before{transition:none!important;animation:none!important}
 .static #dome-star{r:5}
@@ -263,11 +389,22 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="stage" data-theme="dark">
   <div class="sky sky-day" data-sky="day"></div>
   <div class="sky sky-dawn" data-sky="dawn"></div>
   <div class="sky sky-night" data-sky="night"></div>
+  <div class="obs-mw"></div>
   <svg id="stars" width="1920" height="1080" aria-hidden="true"></svg>
+  <div id="obs" aria-hidden="true">
+    <div class="obs-ruler" id="obsruler"></div>
+    <div class="obs-hl"></div>
+    <i class="obs-br tl"></i><i class="obs-br tr"></i><i class="obs-br bl"></i>
+    <div class="obs-hud" id="obshud">
+      <p class="k">北斗衛星系統科普國際實驗室</p>
+      <p class="v" id="hud-idx">01 ／ 08</p>
+      <p class="s" id="hud-lb">封面</p>
+    </div>
+  </div>
 
   <!-- P0 封面 · 星夜 -->
   <section class="slide cover" data-sky="night" data-page="0" data-label="封面">
@@ -494,6 +631,41 @@ for(let i=0;i<210;i++){
   c.setAttribute('r',r.toFixed(2));c.setAttribute('fill','#F4F1E6');
   c.setAttribute('opacity',(.22+rnd()*.6*(1-y/1400)).toFixed(2));
   stars.appendChild(c);}
+/* 亮星：給天文台主題一點層次 */
+for(let i=0;i<22;i++){
+  const c=document.createElementNS(NS,'circle');
+  const y=rnd()*760;
+  c.setAttribute('cx',(rnd()*1920).toFixed(1));c.setAttribute('cy',y.toFixed(1));
+  c.setAttribute('r',(1.5+rnd()*1.3).toFixed(2));c.setAttribute('fill','#FBF6E8');
+  c.setAttribute('opacity',(.55+rnd()*.35).toFixed(2));
+  stars.appendChild(c);}
+
+/* 度規：頂部刻度尺 */
+(function(){
+  const r=document.getElementById('obsruler');if(!r)return;
+  const frag=document.createDocumentFragment();
+  for(let x=0;x<=1920;x+=24){
+    const i=document.createElement('i');
+    i.className=(x%120===0)?'mj':'mn';
+    i.style.left=x+'px';
+    frag.appendChild(i);}
+  r.appendChild(frag);
+})();
+
+/* 主題：URL ?theme= → 本機記憶 → 預設 dark（天文台） */
+const stageEl=document.getElementById('stage');
+const Theme=(function(){
+  const key='msc-competition-theme';
+  const q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+  function set(t,persist){
+    stageEl.dataset.theme=t;
+    if(persist){try{localStorage.setItem(key,t)}catch(e){}}
+    document.body.style.background=(t==='dark'?'#04080F':'#0E1418');}
+  return{get:()=>stageEl.dataset.theme,
+    init(){set(q||(function(){try{return localStorage.getItem(key)}catch(e){return null}})()||'dark',false);},
+    toggle(){set(stageEl.dataset.theme==='dark'?'light':'dark',true);}};
+})();
+Theme.init();
 
 /* 封面線稿：由左至右逐筆描出，最後圓頂亮起一粒星 */
 (function(){
@@ -720,6 +892,7 @@ function go(i){
   if(!fwd)slides.forEach((s,k)=>{if(k>i)s.classList.remove('past')});
 
   const sk=slides[i].dataset.sky;
+  stageEl.dataset.sky=sk||'night';
   skies.forEach(s=>s.classList.toggle('on',s.dataset.sky===sk));
   document.getElementById('stars').classList.toggle('on',sk==='night');
 
@@ -739,6 +912,14 @@ function go(i){
     const e=slides[i].querySelector(sel);if(!e)return;
     e.classList.remove('on');void e.offsetWidth;e.classList.add('on');});
 
+  const hudI=document.getElementById('hud-idx'),hudL=document.getElementById('hud-lb'),hud=document.getElementById('obshud');
+  if(hudI&&hud){
+    const mains=slides.filter(x=>!x.dataset.backup);
+    const at=mains.indexOf(slides[i]);
+    hudI.textContent=(at<0?'—':String(at+1).padStart(2,'0'))+' ／ '+String(mains.length).padStart(2,'0');
+    hudL.textContent=slides[i].dataset.label;
+    hud.classList.toggle('dim',!!slides[i].dataset.backup);
+  }
   if(page===8)Dipper.play();else Dipper.stop();
   const gh=document.getElementById('g-hint');
   if(gh){const has=!!slides[i].querySelector('.ph[data-gallery]');
@@ -769,6 +950,7 @@ addEventListener('keydown',e=>{
   else if(k==='Home')go(0);
   else if(k==='End')go(slides.length-1);
   else if(/^[0-9]$/.test(k)){const t=(k==='0')?0:pageToSlide(+k);if(t>=0)go(t);}
+  else if(k==='t'||k==='T'){Theme.toggle();}
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
 });
 stage.addEventListener('click',e=>{if(Gallery.open||e.target.closest('#nav')||e.target.closest('.ph[data-gallery]'))return;go(step(1))});
